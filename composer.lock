@@ -2693,12 +2693,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:made-foryou/made-cms-package.git",
-                "reference": "985b9e25e43274dcef8d4741af275fed9638b6a8"
+                "reference": "5e4e99c41bb028ff53a7055aae18ca1396e6b6a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/made-foryou/made-cms-package/zipball/985b9e25e43274dcef8d4741af275fed9638b6a8",
-                "reference": "985b9e25e43274dcef8d4741af275fed9638b6a8",
+                "url": "https://api.github.com/repos/made-foryou/made-cms-package/zipball/5e4e99c41bb028ff53a7055aae18ca1396e6b6a4",
+                "reference": "5e4e99c41bb028ff53a7055aae18ca1396e6b6a4",
                 "shasum": ""
             },
             "require": {
@@ -2817,7 +2817,7 @@
                 "made-cms-package",
                 "made-foryou"
             ],
-            "time": "2026-12-04T20:27:42+00:00"
+            "time": "2026-12-04T23:51:23+00:00"
         },
         {
             "name": "monolog/monolog",
