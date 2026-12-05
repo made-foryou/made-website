@@ -1,0 +1,108 @@
+/*
+ * The design tokens of the MADE design system (ds/made/tokens.json in the
+ * design canvas). The brand colours never change. The semantic colours
+ * (oppervlak, inhoud, rand, link) follow the theme: light on the page, dark
+ * within .op-donker. Components use the semantic tokens where the design
+ * system names one, so they work on both.
+ */
+
+:root {
+    color-scheme: light;
+
+    /* Brand colours, with the contrast the design system allows them in. */
+    --made-nachtgroen: #0e2b26;
+    --made-nachtgroen-diep: #0a211c;
+    --made-nachtgroen-vlak: #1b3d36;
+    --made-amber: #be8a1c;
+    --made-amber-donker: #8a6210;
+    --made-amber-licht: #d9a63a;
+    --made-krijt: #f3f1e8;
+    --made-wit: #fbfaf5;
+    --made-lijn: #dedbcd;
+    --made-wad: #6e7f78;
+    --made-steen: #47564f;
+    --made-mist: #a9b6b1;
+    --made-nevel: #8fa09a;
+    --made-succes: #1f6b45;
+    --made-fout: #a83a2b;
+    --made-succes-licht: #45a876;
+    --made-fout-licht: #e0705e;
+
+    /* Semantic colours, light theme. */
+    --made-oppervlak: var(--made-krijt);
+    --made-oppervlak-verhoogd: var(--made-wit);
+    --made-inhoud: var(--made-nachtgroen);
+    --made-inhoud-zwak: var(--made-steen);
+    --made-inhoud-subtiel: var(--made-wad);
+    --made-rand: var(--made-lijn);
+    --made-rand-sterk: var(--made-wad);
+    --made-accent: var(--made-amber);
+    --made-op-accent: var(--made-nachtgroen);
+    --made-link: var(--made-amber-donker);
+    --made-focus: var(--made-amber);
+
+    /*
+     * The focus ring of a button is three rings: the ground it stands on, the
+     * amber ring and an outer ring that sets it off against that ground.
+     */
+    --kn-grond: var(--made-oppervlak);
+    --kn-ring: var(--made-nachtgroen);
+
+    /* Type. The fonts are self-hosted by Vite (@fonts in the layout). */
+    --font-kop: Nunito, 'Trebuchet MS', system-ui, sans-serif;
+    --font-tekst: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+
+    /* Spacing: the sizes the handbook uses in its own examples. */
+    --made-space-1: 4px;
+    --made-space-2: 8px;
+    --made-space-3: 12px;
+    --made-space-4: 14px;
+    --made-space-5: 18px;
+    --made-space-6: 20px;
+    --made-space-7: 26px;
+    --made-space-8: 34px;
+    --made-space-9: 46px;
+
+    /* Radius. */
+    --made-radius-s: 10px;
+    --made-radius-m: 16px;
+    --made-radius-l: 24px;
+    --made-radius-pil: 999px;
+    --made-radius-tegel: 28%;
+
+    /* Sizes. */
+    --made-maat-inhoud: 1120px;
+    --made-maat-tekstregel: 68ch;
+    --made-maat-logo-min: 120px;
+    --made-maat-beeldmerk-min: 24px;
+
+    /*
+     * The page layout of the artboards, not in the design system: the margin
+     * beside the content column and the gap of the twelve-column grid.
+     */
+    --made-marge: 80px;
+    --made-kolomgat: var(--made-space-8);
+
+    /* The ease-out nearly every movement in the design uses. */
+    --made-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Below 760px the site is one column with a narrow margin. */
+@media (max-width: 760px) {
+    :root {
+        --made-marge: 20px;
+    }
+}
+
+/* The dark theme, for anything on nachtgroen: a dark strip, the footer, the mobile menu. */
+.op-donker {
+    --made-oppervlak: var(--made-nachtgroen);
+    --made-oppervlak-verhoogd: var(--made-nachtgroen-vlak);
+    --made-inhoud: var(--made-krijt);
+    --made-inhoud-zwak: var(--made-mist);
+    --made-inhoud-subtiel: var(--made-nevel);
+    --made-rand: var(--made-nachtgroen-vlak);
+    --made-link: var(--made-amber-licht);
+    --kn-grond: var(--made-nachtgroen);
+    --kn-ring: transparent;
+}

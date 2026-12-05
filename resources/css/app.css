@@ -1,15 +1,8 @@
 /*
- * The styles of the site: plain CSS with BEM-like classes, no utility
- * framework. The tokens of the MADE design system live here as custom
- * properties; components use the tokens, never a hard-coded value.
+ * The styles of the site: plain CSS, bundled by Vite. The tokens of the MADE
+ * design system come first; everything after them uses the tokens, never a
+ * hard-coded colour.
  */
 
-:root {
-    --font-kop: 'Nunito', ui-sans-serif, system-ui, sans-serif;
-    --font-tekst: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-}
-
-body {
-    margin: 0;
-    font-family: var(--font-tekst);
-}
+@import './tokens.css';
+@import './base.css';

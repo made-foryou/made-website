@@ -5,7 +5,8 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 ## Stack
 
 - Laravel 13 op PHP 8.4+, beheerbaar met `made-foryou/made-cms-package` (privérepo, via de `vcs`-repository in `composer.json`).
-- Blade, gewone CSS met BEM-achtige klassen en de designtokens als custom properties (`resources/css/app.css`), en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
+- Blade, gewone CSS en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
+- De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, en daarna `base.css`. Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`. Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
 - De fonts (Nunito voor koppen, Instrument Sans voor tekst) komen via `laravel-vite-plugin/fonts` en worden bij de build zelf gehost; de layout laadt ze met `@fonts`.
 - Mail via Postmark (`MAIL_MAILER=postmark`), media via de mediabibliotheek van het CMS (lokaal de `public`-disk, online DigitalOcean Spaces).
 
