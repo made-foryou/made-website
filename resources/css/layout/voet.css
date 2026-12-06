@@ -8,7 +8,6 @@
 .voet {
     --kn-ring: var(--made-krijt);
 
-    flex-grow: 1;
     padding: 72px 0 34px;
     background: var(--made-oppervlak);
 }

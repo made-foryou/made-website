@@ -1,12 +1,18 @@
 /*
- * The page around the strips: the footer fills what the page leaves at the
- * bottom of the window, and the link to skip the menus shows on focus only.
+ * The page around the strips: the content fills what a short page leaves,
+ * so the footer always stands at the bottom of the window, and the link to
+ * skip the menus shows on focus only.
  */
 
 .pg {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100svh;
+}
+
+.pg > main {
+    flex-grow: 1;
 }
 
 .naar-inhoud {
