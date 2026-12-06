@@ -1,0 +1,52 @@
+/*
+ * Labels (artboard Elementen / Labels): a pill with the codes of a group
+ * (MA, DE) before the capitals label, and the tile of the logo.
+ */
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.label-pil {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 7px 0 8px;
+    border-radius: 8px;
+    background: var(--made-nachtgroen);
+    color: var(--made-krijt);
+    font: 700 11px/1 var(--font-kop);
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+.label-pil i {
+    font-style: normal;
+    color: var(--made-amber);
+}
+
+.op-donker .label-pil {
+    background: var(--made-krijt);
+    color: var(--made-nachtgroen);
+}
+
+/* The tile of the logo: a nachtgroen square with the corner of the brand mark. */
+.tegel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--made-radius-tegel);
+    background: var(--made-nachtgroen);
+    color: var(--made-krijt);
+    font: 700 17px/1 var(--font-kop);
+    letter-spacing: .08em;
+}

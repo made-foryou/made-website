@@ -1,0 +1,394 @@
+/*
+ * The footer (artboard Elementen / Footer): the word mark and an invitation,
+ * a column per group of services and per menu of the site, the addresses to
+ * mail and the details of the company. footer.js lets it come in once, as
+ * it scrolls into view: .voet-wacht holds it back, .is-in lets it go.
+ */
+
+.voet {
+    --kn-ring: var(--made-krijt);
+
+    padding: 72px 0 34px;
+    background: var(--made-oppervlak);
+}
+
+.voet .lbl {
+    color: var(--made-inhoud-subtiel);
+}
+
+.voet .kn--primair {
+    color: var(--made-nachtgroen);
+}
+
+.voet .kn--primair:hover,
+.voet .kn--primair:focus-visible {
+    color: var(--made-krijt);
+}
+
+/* ---- The word mark and the invitation ---- */
+
+.voet-kop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 34px;
+    padding-bottom: 46px;
+    border-bottom: 1px solid var(--made-rand);
+}
+
+.voet-merk {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.voet-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+}
+
+.voet-logo svg {
+    display: block;
+}
+
+.voet-tagline {
+    padding-left: .44em;
+    color: var(--made-inhoud-subtiel);
+    font: 600 10px/1 var(--font-kop);
+    letter-spacing: .44em;
+}
+
+.voet-payoff {
+    max-width: 36ch;
+    color: var(--made-inhoud-zwak);
+}
+
+.voet-roep {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+}
+
+/* ---- The columns: the services on the left, the site itself right of the line ---- */
+
+.voet-g {
+    align-items: stretch;
+    row-gap: 34px;
+    padding: 46px 0;
+}
+
+.voet-g > .voet-kol {
+    --kolom: span 2;
+}
+
+.voet-g > .voet-kol:nth-child(-n + 2) {
+    --kolom: span 3;
+}
+
+.voet-kol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.voet-kol--site {
+    position: relative;
+}
+
+.voet-kol--site::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -17px;
+    width: 1px;
+    background: var(--made-rand);
+}
+
+.voet-lbl {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+}
+
+.voet-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* A link slides right on hover, with an amber stripe in front of it; the page the visitor is on keeps it. */
+.voet-links a {
+    position: relative;
+    display: inline-block;
+    padding: 1px 0;
+    border-radius: 3px;
+    color: var(--made-krijt);
+    font: 600 15px/1.4 var(--font-kop);
+    text-decoration: none;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: transform .25s var(--made-ease), color .2s ease;
+}
+
+.voet-links a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -13px;
+    width: 4px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 2px;
+    background: var(--made-amber);
+    transform: skewX(-20deg) scaleY(0);
+    transition: transform .25s var(--made-ease);
+}
+
+.voet-links a:hover,
+.voet-links a:focus-visible,
+.voet-links a.actief {
+    color: var(--made-amber-licht);
+    transform: translateX(13px);
+}
+
+.voet-links a:hover::before,
+.voet-links a:focus-visible::before,
+.voet-links a.actief::before {
+    transform: skewX(-20deg) scaleY(1);
+}
+
+.voet-links a:focus-visible {
+    outline-color: var(--made-amber);
+}
+
+/* ---- Contact: a cell per address ---- */
+
+.voet-contact {
+    align-items: start;
+    padding-top: 34px;
+    border-top: 1px solid var(--made-rand);
+}
+
+.voet-contact > .voet-cel {
+    --kolom: span 3;
+}
+
+.voet-cel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.voet-cel .kn-link {
+    align-self: flex-start;
+}
+
+/* ---- The details of the company ---- */
+
+.voet-onder {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-top: 46px;
+    padding-top: 26px;
+    border-top: 1px solid var(--made-rand);
+}
+
+.voet-gegevens,
+.voet-slogan {
+    color: var(--made-inhoud-subtiel);
+    font-size: 13px;
+}
+
+.voet-slogan {
+    font: 700 13px/1 var(--font-kop);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.voet-punt {
+    margin: 0 8px;
+    color: var(--made-wad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voet-links a,
+    .voet-links a::before {
+        transition-duration: .01s !important;
+    }
+}
+
+/*
+ * Coming in, once: the lines draw from left to right, the blocks rise band by
+ * band, the stripe of the current page comes last. Only on a screen and
+ * without reduced motion; footer.js sets .voet-wacht only then.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+    .voet-wacht :is(.voet-merk, .voet-roep, .voet-kol, .voet-cel, .voet-onder > p) {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    .voet-wacht :is(.voet-kop, .voet-contact, .voet-onder) {
+        border-color: transparent;
+        background-image: linear-gradient(var(--made-rand), var(--made-rand));
+        background-repeat: no-repeat;
+        background-origin: border-box;
+        background-size: 0 1px;
+    }
+
+    .voet-wacht .voet-kop {
+        background-position: left bottom;
+    }
+
+    .voet-wacht :is(.voet-contact, .voet-onder) {
+        background-position: left top;
+    }
+
+    .voet-wacht .voet-kol--site::before {
+        transform: scaleY(0);
+        transform-origin: center top;
+    }
+
+    .voet-wacht .voet-links a.actief::before {
+        transform: skewX(-20deg) scaleY(0);
+    }
+
+    .voet-wacht.is-in :is(.voet-merk, .voet-roep, .voet-kol, .voet-cel, .voet-onder > p) {
+        opacity: 1;
+        transform: none;
+        transition: opacity .6s ease-out var(--vd, 0s), transform .8s var(--made-ease) var(--vd, 0s);
+    }
+
+    .voet-wacht.is-in :is(.voet-kop, .voet-contact, .voet-onder) {
+        background-size: 100% 1px;
+        transition: background-size .9s var(--made-ease) var(--ld, 0s);
+    }
+
+    .voet-wacht.is-in .voet-kol--site::before {
+        transform: none;
+        transition: transform .7s var(--made-ease) .4s;
+    }
+
+    .voet-wacht.is-in .voet-links a.actief::before {
+        transform: skewX(-20deg) scaleY(1);
+        transition-delay: 1s;
+    }
+
+    .voet-roep { --vd: .08s; }
+    .voet-kop { --ld: .1s; }
+    .voet-kol:nth-child(1) { --vd: .22s; }
+    .voet-kol:nth-child(2) { --vd: .28s; }
+    .voet-kol:nth-child(3) { --vd: .34s; }
+    .voet-kol:nth-child(4) { --vd: .4s; }
+    .voet-kol:nth-child(5) { --vd: .46s; }
+    .voet-contact { --ld: .48s; }
+    .voet-cel:nth-child(1) { --vd: .56s; }
+    .voet-cel:nth-child(2) { --vd: .61s; }
+    .voet-cel:nth-child(3) { --vd: .66s; }
+    .voet-cel:nth-child(4) { --vd: .71s; }
+    .voet-onder { --ld: .72s; }
+    .voet-onder > p:nth-child(1) { --vd: .8s; }
+    .voet-onder > p:nth-child(2) { --vd: .86s; }
+}
+
+/* ---- A phone: one column, the two menus of the site side by side ---- */
+
+@media (max-width: 760px) {
+    .voet {
+        padding: 56px 0 28px;
+    }
+
+    .voet-kop {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+        padding-bottom: 36px;
+    }
+
+    .voet-roep {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .voet-roep .kn {
+        width: 100%;
+    }
+
+    .voet-g {
+        row-gap: 30px;
+        column-gap: 20px;
+        padding: 36px 0;
+    }
+
+    .voet-g > .voet-kol--site {
+        grid-column: 1 / span 6 !important;
+    }
+
+    .voet-g > .voet-kol--site + .voet-kol {
+        grid-column: 7 / span 6 !important;
+    }
+
+    .voet-kol {
+        gap: 8px;
+    }
+
+    .voet-kol--site::before {
+        display: none;
+    }
+
+    .voet-links {
+        gap: 0;
+    }
+
+    .voet-links a {
+        padding: 11px 0;
+        font-size: 16px;
+    }
+
+    .voet-contact {
+        row-gap: 22px;
+        padding-top: 32px;
+    }
+
+    /* A taller target for a thumb, without moving the text. */
+    .voet-cel .kn-link::after {
+        content: "";
+        position: absolute;
+        top: -9px;
+        bottom: -9px;
+        left: 0;
+        right: 0;
+    }
+
+    .voet-onder {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-top: 36px;
+    }
+
+    .voet-deel {
+        display: block;
+        line-height: 1.9;
+    }
+
+    .voet-punt {
+        display: none;
+    }
+}

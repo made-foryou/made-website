@@ -1,0 +1,469 @@
+/*
+ * The header (artboard Home). It lies over the top of the page: the first
+ * strip starts under it. Once the page has scrolled, header.js sets
+ * .is-gescrold: the logo and the menu become two nachtgroen islands over a
+ * blurred band, with the reading progress (--scrol, 0 to 1) as an amber bar
+ * between them. A submenu opens on hover and on focus.
+ */
+
+.kop {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 96px;
+    margin-bottom: -96px;
+    pointer-events: none;
+}
+
+.kop::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 88px;
+    border-bottom: 1px solid color-mix(in srgb, var(--made-lijn) 70%, transparent);
+    background-color: color-mix(in srgb, var(--made-krijt) 50%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+}
+
+.kop.is-gescrold::before {
+    opacity: 1;
+}
+
+.kop > .wrap {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.navbalk {
+    pointer-events: auto;
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 96px;
+    margin: 0 -8px 0 -26px;
+    padding: 0 8px 0 26px;
+    transition: height .45s var(--made-ease), margin-top .6s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.is-gescrold .navbalk {
+    height: 64px;
+    margin-top: 12px;
+}
+
+/* ---- The two islands: the logo and the menu ---- */
+
+.navbalk .logo,
+.navbalk nav {
+    box-sizing: border-box;
+    height: 56px;
+    border: 1px solid transparent;
+    border-radius: var(--made-radius-m);
+    transition: background-color .35s ease, border-color .35s ease;
+}
+
+.navbalk .logo {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 -23px;
+    padding: 0 22px;
+    text-decoration: none;
+}
+
+.navbalk .logo svg {
+    width: 150px;
+    height: 30px;
+    transition: width .45s var(--made-ease), height .45s var(--made-ease), transform .45s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.navbalk .logo-inkt {
+    transition: stroke .35s ease;
+}
+
+.navbalk .logo:hover svg,
+.navbalk .logo:focus-visible svg {
+    transform: rotate(-4deg);
+}
+
+.navbalk nav {
+    order: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin: 0 -5px 0 -25px;
+    padding: 3px 4px 3px 24px;
+}
+
+.is-gescrold .navbalk .logo svg {
+    width: 128px;
+    height: 26px;
+}
+
+.is-gescrold .navbalk :is(.logo, nav) {
+    border-color: var(--made-nachtgroen);
+    background-color: var(--made-nachtgroen);
+}
+
+.is-gescrold .navbalk nav {
+    --kn-grond: var(--made-nachtgroen);
+    --kn-ring: transparent;
+}
+
+.is-gescrold .navbalk .n {
+    color: var(--made-krijt);
+}
+
+.is-gescrold .navbalk .logo-inkt {
+    stroke: var(--made-krijt);
+}
+
+/*
+ * Over a dark strip or the footer, until the islands get a ground of their
+ * own: the logo and the menu in krijt. header.js marks an island whose
+ * middle lies over .op-donker.
+ */
+.kop:not(.is-gescrold) .is-op-donker .n {
+    color: var(--made-krijt);
+}
+
+.kop:not(.is-gescrold) .is-op-donker .logo-inkt {
+    stroke: var(--made-krijt);
+}
+
+/* The reading progress: an amber bar between the islands that grows as the visitor reads. */
+.nav-voortgang {
+    order: 1;
+    flex: 1;
+    align-self: center;
+    height: 4px;
+    margin: 0 35px 0 33px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.nav-voortgang::before {
+    content: "";
+    display: block;
+    width: calc(var(--scrol, 0) * 100%);
+    height: 100%;
+    border-radius: 1px;
+    background: var(--made-amber);
+    transform: skewX(-20deg);
+}
+
+.is-gescrold .nav-voortgang {
+    opacity: 1;
+}
+
+/* ---- Menu items: an amber line grows in under the hovered, open or current one ---- */
+
+.n {
+    position: relative;
+    padding: 10px 0;
+    color: var(--made-inhoud);
+    font: 600 16px/1 var(--font-kop);
+    text-decoration: none;
+    transition: color .35s ease;
+}
+
+.n::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--made-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .35s var(--made-ease);
+}
+
+.n:hover::after,
+.n.actief::after,
+.sub:hover > .n::after,
+.sub:focus-within > .n::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.n:focus-visible {
+    outline: 2px solid var(--made-focus);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ---- Submenus ---- */
+
+.sub {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin: -3px 0;
+    padding: 3px 0;
+}
+
+/* A bridge over the gap to the submenu, so it stays open on the way down. */
+.sub::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 24px;
+}
+
+.sub .n {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sub .n svg {
+    transition: transform .3s var(--made-ease);
+}
+
+.sub:hover .n svg,
+.sub .n[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 22px);
+    left: -14px;
+    display: block;
+    min-width: 250px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--made-lijn);
+    border-radius: var(--made-radius-m);
+    background: var(--made-wit);
+    list-style: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px) scale(.97);
+    transform-origin: top left;
+    transition: opacity .2s ease, transform .3s var(--made-ease), visibility 0s linear .3s;
+}
+
+.submenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -24px;
+    height: 24px;
+}
+
+.sub:hover .submenu,
+.sub:focus-within .submenu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+}
+
+.submenu li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .25s ease, transform .35s var(--made-ease);
+}
+
+.sub:hover .submenu li,
+.sub:focus-within .submenu li {
+    opacity: 1;
+    transform: none;
+}
+
+.sub:is(:hover, :focus-within) .submenu li:nth-child(1) { transition-delay: .05s; }
+.sub:is(:hover, :focus-within) .submenu li:nth-child(2) { transition-delay: .1s; }
+.sub:is(:hover, :focus-within) .submenu li:nth-child(3) { transition-delay: .15s; }
+
+.submenu a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: var(--made-radius-s);
+    color: var(--made-inhoud);
+    font: 600 16px/1.3 var(--font-kop);
+    text-decoration: none;
+}
+
+.submenu a:hover,
+.submenu a.actief {
+    background: var(--made-krijt);
+}
+
+.submenu small {
+    color: var(--made-inhoud-zwak);
+    font: 500 11px/1.4 var(--font-tekst);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* ---- The megamenu of Diensten: a column per group of services ---- */
+
+.sub--diensten {
+    position: static;
+}
+
+.sub--diensten::after {
+    content: none;
+}
+
+.submenu.mega {
+    left: auto;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 18px;
+    box-sizing: border-box;
+    width: 700px;
+    min-width: 0;
+    padding: 18px;
+}
+
+.mega > li > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mega-kop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    padding: 4px 12px 12px;
+    border-bottom: 1px solid var(--made-lijn);
+    color: var(--made-inhoud-zwak);
+    font: 500 11px/1.4 var(--font-tekst);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.mega-tegel {
+    box-sizing: border-box;
+    width: auto;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+.submenu a.mega-alle {
+    margin-top: 6px;
+    color: var(--made-link);
+    font: 600 14px/1.3 var(--font-tekst);
+}
+
+/* ---- Coming in: the logo and the menu drop into place as the page opens ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .navbalk > .logo,
+    .navbalk > nav,
+    .navbalk > .mknop {
+        animation: kop-neer .9s var(--made-ease) backwards;
+    }
+
+    .navbalk > nav,
+    .navbalk > .mknop {
+        animation-delay: .12s;
+    }
+}
+
+@keyframes kop-neer {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kop::before,
+    .navbalk,
+    .navbalk .logo,
+    .navbalk nav,
+    .navbalk .n,
+    .navbalk .logo svg,
+    .navbalk .logo-inkt,
+    .n::after,
+    .submenu,
+    .submenu li {
+        transition-duration: .01s !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* ---- A phone: the logo on the left, the menu button on the right (mobiel-menu.css) ---- */
+
+@media (max-width: 760px) {
+    .kop {
+        height: 72px;
+        margin-bottom: -72px;
+    }
+
+    .kop::before {
+        height: 68px;
+    }
+
+    .kop > .wrap {
+        position: relative;
+        z-index: 2;
+    }
+
+    .navbalk {
+        height: 72px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbalk nav {
+        display: none;
+    }
+
+    .navbalk .logo {
+        height: 48px;
+        margin: 0 -16px;
+        padding: 0 15px;
+        border-radius: 14px;
+    }
+
+    .navbalk .logo svg {
+        width: 112px;
+        height: 23px;
+    }
+
+    .is-gescrold .navbalk {
+        height: 48px;
+        margin-top: 10px;
+    }
+
+    .is-gescrold .navbalk .logo svg {
+        width: 104px;
+        height: 21px;
+    }
+
+    .nav-voortgang {
+        margin: 0 20px 0 28px;
+    }
+}

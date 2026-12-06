@@ -1,0 +1,17 @@
+/*
+ * The styles of the site: plain CSS, bundled by Vite. The tokens of the MADE
+ * design system come first; everything after them uses the tokens, never a
+ * hard-coded colour.
+ */
+
+@import './tokens.css';
+@import './base.css';
+
+@import './components/knop.css';
+@import './components/label.css';
+@import './components/logo.css';
+
+@import './layout/pagina.css';
+@import './layout/kop.css';
+@import './layout/mobiel-menu.css';
+@import './layout/voet.css';

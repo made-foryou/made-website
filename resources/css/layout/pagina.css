@@ -1,0 +1,33 @@
+/*
+ * The page around the strips: the content fills what a short page leaves,
+ * so the footer always stands at the bottom of the window, and the link to
+ * skip the menus shows on focus only.
+ */
+
+.pg {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.pg > main {
+    flex-grow: 1;
+}
+
+.naar-inhoud {
+    position: absolute;
+    z-index: 40;
+    top: 12px;
+    left: 12px;
+    transform: translateY(-200%);
+}
+
+.naar-inhoud:focus-visible {
+    transform: none;
+}
+
+/* While the menu of a phone is open, the page under it stays where it is. */
+.menu-open {
+    overflow: hidden;
+}

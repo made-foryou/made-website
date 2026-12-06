@@ -1,0 +1,230 @@
+/*
+ * The base of the site: the page, text, links and focus, the type styles of
+ * the design system and the layout every strip builds on. Class names follow
+ * the design canvas (k2, lbl, wrap, g), so a strip can be laid next to its
+ * artboard. Below 760px the site is one column.
+ *
+ * There is no global box-sizing reset: the artboards set border-box where
+ * they need it, and a reset would change the size of everything else.
+ */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--made-oppervlak);
+    color: var(--made-inhoud);
+    font: 400 17px/1.6 var(--font-tekst);
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--made-link);
+}
+
+a:hover {
+    color: var(--made-inhoud);
+}
+
+/* The focus ring of the design system. A component may draw its own ring, but never none. */
+:focus-visible {
+    outline: 2px solid var(--made-focus);
+    outline-offset: 2px;
+}
+
+/* ---- Type: the styles of the design system ---- */
+
+.display {
+    font: 700 48px/1.1 var(--font-kop);
+    letter-spacing: -.02em;
+}
+
+.k1 {
+    font: 700 36px/1.15 var(--font-kop);
+    letter-spacing: -.015em;
+}
+
+.k2 {
+    font: 600 28px/1.2 var(--font-kop);
+}
+
+.k3 {
+    font: 600 21px/1.3 var(--font-kop);
+}
+
+/* The title of a card. */
+.kt {
+    font: 700 19px/1.25 var(--font-kop);
+}
+
+/* The emphasis in a heading is amber, never italic. */
+:is(.display, .k1, .k2, .k3) em {
+    font-style: normal;
+    color: var(--made-link);
+}
+
+.intro {
+    max-width: var(--made-maat-tekstregel);
+    color: var(--made-inhoud-zwak);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.tekst {
+    max-width: var(--made-maat-tekstregel);
+    color: var(--made-inhoud-zwak);
+}
+
+.klein {
+    color: var(--made-inhoud-zwak);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Captions, hints and footnotes. */
+.bij {
+    color: var(--made-inhoud-zwak);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* The capitals label above a block, with an amber slash: "Diensten <span class="s">/</span> Marketing". */
+.lbl {
+    margin: 0;
+    color: var(--made-inhoud-zwak);
+    font: 500 11px/1.4 var(--font-tekst);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* The amber slash in a label, a line under a menu item or the footer. */
+.s {
+    color: var(--made-link);
+}
+
+/* ---- Accents: the slanted bar and slash of the logo ---- */
+
+.balk {
+    display: block;
+    width: 34px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--made-accent);
+    transform: skewX(-20deg);
+}
+
+.vslash {
+    display: block;
+    width: 10px;
+    border-radius: 5px;
+    background: var(--made-accent);
+    transform: skewX(-20deg);
+}
+
+/* ---- Layout ---- */
+
+/* The content column: 1120px wide, with the page margin beside it. */
+.wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--made-maat-inhoud) + 2 * var(--made-marge));
+    margin-inline: auto;
+    padding-inline: var(--made-marge);
+}
+
+/* The twelve-column grid. An item takes its columns from --kolom: style="--kolom: span 5" or "2 / span 4". */
+.g {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--made-kolomgat);
+}
+
+.g > * {
+    grid-column: var(--kolom, auto);
+}
+
+/* ---- Surfaces ---- */
+
+/* A raised band across the page, between two lines. */
+.band {
+    --kn-grond: var(--made-oppervlak-verhoogd);
+
+    border-block: 1px solid var(--made-rand);
+    background: var(--made-oppervlak-verhoogd);
+}
+
+/* The dark theme (tokens.css) also sets the colour of the text in it. */
+.op-donker {
+    color: var(--made-inhoud);
+}
+
+/* ---- Utilities ---- */
+
+/* Hidden on screen, still read by a screen reader. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 760px) {
+    body {
+        font-size: 16px;
+    }
+
+    .display {
+        font-size: 34px;
+    }
+
+    .k1 {
+        font-size: 30px;
+        line-height: 1.16;
+    }
+
+    .k2 {
+        font-size: 23px;
+    }
+
+    .k3 {
+        font-size: 20px;
+    }
+
+    .intro {
+        font-size: 17px;
+    }
+
+    .g {
+        column-gap: 0;
+        row-gap: 28px;
+    }
+
+    /*
+     * On a phone every grid item takes the full width. !important, as in the
+     * design: the columns a strip gives an item must not win here. A strip
+     * that keeps items side by side on a phone says so with !important too.
+     */
+    .g > * {
+        grid-column: 1 / -1 !important;
+    }
+
+    .verberg-mobiel {
+        display: none !important;
+    }
+}

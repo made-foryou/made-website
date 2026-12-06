@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+# The code of the site itself. Left out: config and database/migrations, which
+# come from the Laravel skeleton and from the published migrations of the CMS
+# (never changed), and tests, where Pest binds $this at runtime.
+parameters:
+    level: max
+    paths:
+        - app
+        - bootstrap
+        - database/factories
+        - database/seeders
+        - routes
