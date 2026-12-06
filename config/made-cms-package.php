@@ -56,15 +56,19 @@ return [
     | Mail
     |--------------------------------------------------------------------------
     |
-    | The login mail goes out through the host's mailer and from address,
-    | under the sender name below. With a help_url, it links to help with
-    | logging in.
+    | The mails of the CMS go out through the host's mailer and from address,
+    | under the sender name below. With a help_url, they link to help.
+    |
+    | After an update of the package, the owners of the site get one mail
+    | about what is new, only in production and only for a released
+    | version. Set updates to false to send none.
     |
     */
 
     'mail' => [
         'from_name' => 'Made CMS',
         'help_url' => env('MADE_CMS_HELP_URL'),
+        'updates' => env('MADE_CMS_UPDATE_MAIL', true),
     ],
 
     /*
@@ -128,6 +132,22 @@ return [
         'stale_draft_days' => 5,
         'keep_versions' => 20,
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Menus
+    |--------------------------------------------------------------------------
+    |
+    | Every site has a main menu: it follows the tree of the pages, with the
+    | pages under a page as its submenu. List the other menus of the site here,
+    | a name per key, such as 'footer' => 'Footermenu'. Each holds pages in an
+    | order of its own, one level deep, which editors set on the pages screen.
+    | A key is lowercase letters, digits and dashes; main is the main menu.
+    | The site reads a menu with ListMenuPages::run('footer').
+    |
+    */
+
+    'menus' => [],
 
     /*
     |--------------------------------------------------------------------------

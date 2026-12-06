@@ -14,7 +14,7 @@
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.35",
         "lorisleiva/laravel-actions": "^2.13",
-        "made-foryou/made-cms-package": "^0.4",
+        "made-foryou/made-cms-package": "^0.5",
         "symfony/http-client": "^8.2",
         "symfony/postmark-mailer": "^8.2"
     },
