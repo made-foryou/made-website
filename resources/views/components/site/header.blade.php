@@ -8,11 +8,11 @@
 <header class="kop" data-header>
     <div class="wrap">
         <div class="navbalk">
-            <a class="logo" href="{{ url('/') }}" aria-label="{{ __('site.home') }}">
+            <a class="logo" href="{{ url('/') }}" aria-label="{{ __('site.home') }}" data-island>
                 <x-site.logo />
             </a>
 
-            <nav aria-label="{{ __('site.main_menu') }}">
+            <nav aria-label="{{ __('site.main_menu') }}" data-island>
                 @foreach ($navigation->main as $item)
                     @if ($item->groups !== [] || $item->links !== [])
                         <div @class(['sub', 'sub--diensten' => $item->groups !== []])>

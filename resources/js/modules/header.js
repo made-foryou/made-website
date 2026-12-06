@@ -33,6 +33,7 @@ function followScroll(header) {
 
         header.classList.toggle('is-gescrold', scrolled > SCROLLED_AFTER_PIXELS);
         header.style.setProperty('--scrol', progress.toFixed(4));
+        markDarkGround(header);
     };
 
     const measureOnNextFrame = () => {
@@ -41,7 +42,31 @@ function followScroll(header) {
 
     window.addEventListener('scroll', measureOnNextFrame, { passive: true });
     window.addEventListener('resize', measureOnNextFrame);
+    window.addEventListener('load', measureOnNextFrame);
     measure();
+}
+
+/**
+ * Over a dark strip or the footer the logo and the menu would be nachtgroen on
+ * nachtgroen. Each island says whether the ground under its middle is dark
+ * (.op-donker), and kop.css turns it krijt there.
+ *
+ * @param {HTMLElement} header
+ */
+function markDarkGround(header) {
+    header.querySelectorAll('[data-island]').forEach((island) => {
+        const box = island.getBoundingClientRect();
+
+        if (box.width === 0) {
+            return;
+        }
+
+        const ground = document
+            .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+            .find((element) => !header.contains(element));
+
+        island.classList.toggle('is-op-donker', Boolean(ground?.closest('.op-donker')));
+    });
 }
 
 /**

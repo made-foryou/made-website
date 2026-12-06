@@ -127,6 +127,19 @@
     stroke: var(--made-krijt);
 }
 
+/*
+ * Over a dark strip or the footer, until the islands get a ground of their
+ * own: the logo and the menu in krijt. header.js marks an island whose
+ * middle lies over .op-donker.
+ */
+.kop:not(.is-gescrold) .is-op-donker .n {
+    color: var(--made-krijt);
+}
+
+.kop:not(.is-gescrold) .is-op-donker .logo-inkt {
+    stroke: var(--made-krijt);
+}
+
 /* The reading progress: an amber bar between the islands that grows as the visitor reads. */
 .nav-voortgang {
     order: 1;
