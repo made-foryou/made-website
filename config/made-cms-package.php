@@ -147,7 +147,15 @@ return [
     |
     */
 
-    'menus' => [],
+    // The groups of services open under Diensten in the header and stand in the footer (config/site.php);
+    // werkgebied and paginas are the other two columns of the footer.
+    'menus' => [
+        'marketing' => 'Diensten: Marketing',
+        'development' => 'Diensten: Development',
+        'samen' => 'Diensten: Samen',
+        'werkgebied' => 'Footer: Werkgebied',
+        'paginas' => "Footer: Pagina's",
+    ],
 
     /*
     |--------------------------------------------------------------------------

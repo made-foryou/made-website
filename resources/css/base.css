@@ -108,7 +108,8 @@ a:hover {
     text-transform: uppercase;
 }
 
-.lbl .s {
+/* The amber slash in a label, a line under a menu item or the footer. */
+.s {
     color: var(--made-link);
 }
 

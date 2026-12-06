@@ -1,0 +1,13 @@
+/* The word mark: its letters in the colour of the text, the slash in amber (lighter on dark). */
+
+.logo-inkt {
+    stroke: var(--made-inhoud);
+}
+
+.logo-slash {
+    stroke: var(--made-amber);
+}
+
+.op-donker .logo-slash {
+    stroke: var(--made-amber-licht);
+}

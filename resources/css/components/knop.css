@@ -1,0 +1,197 @@
+/*
+ * Buttons (artboard Elementen / Knoppen). On hover a colour wipes in along
+ * the slant of the logo: from the left for kn--primair, from the middle for
+ * kn--secundair; the underline of kn-link grows into a marker. The focus ring
+ * is three rings: the ground (--kn-grond), amber and --kn-ring.
+ */
+
+.kn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: var(--made-radius-s);
+    font: 700 15px/1 var(--font-kop);
+    text-decoration: none;
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: color .3s ease, border-color .3s ease, transform .16s ease, box-shadow .2s ease;
+}
+
+.kn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -4px -25%;
+    transform: skewX(-20deg) scaleX(0);
+    transition: transform .5s var(--made-ease), background-color .16s ease;
+}
+
+.kn:active {
+    transform: scale(.96);
+}
+
+.kn:focus-visible,
+.kn-link:focus-visible {
+    box-shadow: 0 0 0 2px var(--kn-grond), 0 0 0 4px var(--made-amber), 0 0 0 5px var(--kn-ring);
+}
+
+/* ---- Primair: dark amber wipes in from the left and runs out to the right ---- */
+
+.kn--primair {
+    background: var(--made-amber);
+    color: var(--made-nachtgroen);
+}
+
+.kn--primair:hover {
+    color: var(--made-krijt);
+}
+
+.kn--primair::before {
+    background: var(--made-amber-donker);
+    transform-origin: right center;
+}
+
+.kn--primair:hover::before {
+    transform: skewX(-20deg) scaleX(1);
+    transform-origin: left center;
+}
+
+.kn--primair:active::before {
+    background: var(--made-nachtgroen);
+}
+
+.op-donker .kn--primair:active {
+    color: var(--made-nachtgroen);
+}
+
+.op-donker .kn--primair:active::before {
+    background: var(--made-krijt);
+}
+
+/* ---- Secundair: amber opens from the middle as a slanted bar ---- */
+
+.kn--secundair {
+    padding: 12px 22px;
+    border: 2px solid var(--made-nachtgroen);
+    background: transparent;
+    color: var(--made-nachtgroen);
+}
+
+.kn--secundair::before {
+    background: var(--made-amber);
+    transform-origin: center;
+}
+
+.kn--secundair:hover {
+    border-color: var(--made-amber);
+}
+
+.kn--secundair:hover::before {
+    transform: skewX(-20deg) scaleX(1);
+}
+
+.kn--secundair:active {
+    border-color: var(--made-nachtgroen);
+    color: var(--made-krijt);
+}
+
+.kn--secundair:active::before {
+    background: var(--made-nachtgroen);
+}
+
+.op-donker .kn--secundair {
+    border-color: var(--made-krijt);
+    color: var(--made-krijt);
+}
+
+.op-donker .kn--secundair:hover {
+    border-color: var(--made-amber);
+    color: var(--made-nachtgroen);
+}
+
+.op-donker .kn--secundair:active {
+    border-color: var(--made-krijt);
+    color: var(--made-nachtgroen);
+}
+
+.op-donker .kn--secundair:active::before {
+    background: var(--made-krijt);
+}
+
+/* ---- Tekstlink: the underline grows into a marker ---- */
+
+.kn-link {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin: 0 -8px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--made-link);
+    font: 600 17px/1.5 var(--font-tekst);
+    text-decoration: none;
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: color .25s ease, transform .16s ease, box-shadow .2s ease;
+}
+
+.kn-link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 8px;
+    border-radius: 2px;
+    background: var(--made-amber);
+    transform: skewX(-20deg) scaleY(.075);
+    transform-origin: center bottom;
+    transition: transform .38s var(--made-ease), left .38s var(--made-ease), right .38s var(--made-ease), background-color .16s ease;
+}
+
+.kn-link:hover {
+    color: var(--made-nachtgroen);
+}
+
+.kn-link:hover::before {
+    left: 1px;
+    right: 1px;
+    transform: translateX(-5px) skewX(-20deg) scaleY(1);
+}
+
+.kn-link:active {
+    color: var(--made-krijt);
+    transform: translateY(1px);
+}
+
+.kn-link:active::before {
+    background: var(--made-amber-donker);
+}
+
+.op-donker .kn-link:hover,
+.op-donker .kn-link:active {
+    color: var(--made-nachtgroen);
+}
+
+.op-donker .kn-link:active::before {
+    background: var(--made-krijt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kn,
+    .kn::before,
+    .kn-link,
+    .kn-link::before {
+        transition-duration: .01s !important;
+    }
+}

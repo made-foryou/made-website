@@ -1,19 +1,30 @@
-@props(['page'])
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <x-made-cms::meta :page="$page" />
+        @if ($page)
+            <x-made-cms::meta :page="$page" />
+        @endif
+
+        {{-- The scripts only add to what works without them: the menu button of a phone shows only with them. --}}
+        <script>document.documentElement.classList.add('js');</script>
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-        <main>
-            {{ $slot }}
-        </main>
+        <div class="pg">
+            <a class="naar-inhoud kn kn--primair" href="#inhoud">{{ __('site.skip_to_content') }}</a>
+
+            <x-site.header :navigation="$navigation" />
+
+            <main id="inhoud">
+                {{ $slot }}
+            </main>
+
+            <x-site.footer :navigation="$navigation" />
+        </div>
     </body>
 </html>

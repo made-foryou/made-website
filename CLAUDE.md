@@ -6,7 +6,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 - Laravel 13 op PHP 8.4+, beheerbaar met `made-foryou/made-cms-package` (privérepo, via de `vcs`-repository in `composer.json`).
 - Blade, gewone CSS en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
-- De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, en daarna `base.css`. Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`. Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
+- De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, dan `base.css`, dan de onderdelen in `components/` (knoppen, labels, logo) en de layout in `layout/` (header, mobiel menu, footer). Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`. Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
 - De fonts (Nunito voor koppen, Instrument Sans voor tekst) komen via `laravel-vite-plugin/fonts` en worden bij de build zelf gehost; de layout laadt ze met `@fonts`.
 - Mail via Postmark (`MAIL_MAILER=postmark`), media via de mediabibliotheek van het CMS (lokaal de `public`-disk, online DigitalOcean Spaces).
 
@@ -15,6 +15,14 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 - Elke pagina komt uit het CMS: `Route::madeCms()` is de laatste route in `routes/web.php`, ook voor `/`. Een vaste route moet erboven staan. Daarom staat `serve` van de `local`-disk uit: die route kwam erna en werd nooit bereikt.
 - Een strook is een striptype in `app/Cms/Strips` met een view in `resources/views/strips/{key}.blade.php`; paginatypes staan in `app/Cms/PageTypes`. Gebruik de skills `made-cms-package-development` en `made-cms-package-site-conversion`.
 - De inhoud moet zichtbaar zijn zonder JavaScript en in de bewerkmodus van het CMS (`?made-cms=edit`): een animatie mag een strook nooit verborgen laten.
+- De navigatie komt uit de menu's van het CMS (`BuildNavigation` in `app/Navigation`, gebruikt door de layout-component `App\View\Components\Layouts\Site`):
+  - Het hoofdmenu volgt de paginaboom. Een pagina met pagina's eronder krijgt een submenu met zichzelf bovenaan.
+  - De pagina op `site.services_path` (`/diensten`) opent het megamenu: een kolom per dienstengroep (`marketing`, `development`, `samen`). Elke groep is een eigen CMS-menu.
+  - De footer toont dezelfde groepen, plus de menu's `paginas` en `werkgebied`.
+  - Een groep zonder gepubliceerde pagina's valt weg.
+  - Codes, mensen en mailadressen per groep, het contactadres en de bedrijfsgegevens staan in `config/site.php`. De menunamen staan in `config/made-cms-package.php`.
+  - De teksten staan in `lang/nl/site.php`. Een regel onder een link in een submenu (`menu_descriptions`) en een andere titel in het menu (`menu_titles`) staan daar per pad.
+- Een Action wordt aangeroepen als `Action::run(...)`. Heb je de returnwaarde nodig, gebruik dan `Action::make()->handle(...)` (zoals in `made-cms`): `run()` geeft `mixed` terug en PHPStan draait hier op max.
 
 ## Commando's
 

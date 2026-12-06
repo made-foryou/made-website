@@ -6,3 +6,12 @@
 
 @import './tokens.css';
 @import './base.css';
+
+@import './components/knop.css';
+@import './components/label.css';
+@import './components/logo.css';
+
+@import './layout/pagina.css';
+@import './layout/kop.css';
+@import './layout/mobiel-menu.css';
+@import './layout/voet.css';
