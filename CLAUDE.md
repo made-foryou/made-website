@@ -28,6 +28,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 - `composer test`, `composer analyse` (PHPStan op max over `app`, `bootstrap`, `database/factories`, `database/seeders` en `routes`), `composer lint`.
 - `npm run dev` / `npm run build`.
+- `php artisan db:seed` (`SiteSeeder`) zet de pagina's van het ontwerp gepubliceerd in de database, in de menu's van het ontwerp en met hun titel en omschrijving in Google. Stroken staan er nog niet in. Een pagina die al op haar adres staat, blijft zoals ze is, dus de seeder kan opnieuw draaien. Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
 - Lokaal draait de site in Herd op https://made-website.test (SQLite). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
 
 <laravel-boost-guidelines>
