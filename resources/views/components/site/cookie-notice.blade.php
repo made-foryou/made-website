@@ -10,6 +10,7 @@
     <p class="lbl">{{ __('site.cookies.label') }}</p>
     <h2 id="cookies-kop" class="k3">{{ __('site.cookies.heading') }}</h2>
     <p class="klein">{{ __('site.cookies.text') }}</p>
+    <p class="klein"><a class="kn-link" href="{{ url(config('site.privacy_path')) }}">{{ __('site.cookies.privacy') }}</a></p>
     <div class="cookies-knoppen">
         <button type="button" class="kn kn--primair" data-cookies-accept>{{ __('site.cookies.accept') }}</button>
         <button type="button" class="kn kn--secundair" data-cookies-refuse>{{ __('site.cookies.refuse') }}</button>

@@ -71,6 +71,7 @@ return [
         'accept' => 'Akkoord',
         'refuse' => 'Weigeren',
         'settings' => 'Cookie-instellingen',
+        'privacy' => 'Lees onze privacyverklaring',
     ],
 
     'footer' => [
@@ -80,6 +81,7 @@ return [
         'btw' => 'BTW :number',
         'company' => 'Made',
         'slogan' => 'Marketing / Development',
+        'privacy' => 'Privacyverklaring',
     ],
 
 ];

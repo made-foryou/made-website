@@ -16,7 +16,7 @@ test('the content seeder fills every page of the design with its strips and phot
 
     $pages = Page::query()->published()->with('route')->get();
 
-    expect($pages)->toHaveCount(18)
+    expect($pages)->toHaveCount(19)
         ->and($pages->filter(fn (Page $page): bool => $page->strips === [])->map->title->all())->toBe([])
         ->and(Media::query()->images()->count())->toBe(22)
         ->and(Media::query()->images()->withoutAlt()->count())->toBe(0);
