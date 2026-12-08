@@ -3,6 +3,9 @@
 use Dom\Element;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Made\CmsPackage\Content\Actions\AddStrip;
+use Made\CmsPackage\Content\Actions\PublishPage;
+use Made\CmsPackage\Content\Actions\UpdateStrip;
 use Made\CmsPackage\Content\Models\Page;
 use Tests\TestCase;
 
@@ -36,6 +39,23 @@ function seedSiteMenus(): void
 
     Page::factory()->published()->inMenu(false)->at('/dordrecht')
         ->inOtherMenu('werkgebied')->create(['title' => 'Dordrecht']);
+}
+
+/**
+ * Puts strips on the page through the CMS, which checks their values as an editor's, and publishes it.
+ *
+ * @param  list<array{0: string, 1?: array<string, mixed>}>  $strips  each the key of a strip type and its values
+ */
+function publishStrips(Page $page, array $strips): Page
+{
+    foreach ($strips as $position => $strip) {
+        $added = AddStrip::make()->handle($page, $strip[0], $position);
+        UpdateStrip::make()->handle($page, $added->id, $strip[1] ?? [], chooseLevels: true);
+    }
+
+    PublishPage::make()->handle($page->refresh());
+
+    return $page->refresh();
 }
 
 /**

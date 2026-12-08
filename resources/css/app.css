@@ -15,3 +15,16 @@
 @import './layout/kop.css';
 @import './layout/mobiel-menu.css';
 @import './layout/voet.css';
+
+@import './strips/strook.css';
+@import './strips/hero.css';
+@import './strips/feiten.css';
+@import './strips/tekst.css';
+@import './strips/foto.css';
+@import './strips/paneel.css';
+@import './strips/opsomming.css';
+@import './strips/stappen.css';
+@import './strips/vragen.css';
+@import './strips/personen.css';
+@import './strips/alle-diensten.css';
+@import './strips/contact.css';

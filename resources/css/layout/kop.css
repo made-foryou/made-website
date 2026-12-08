@@ -6,12 +6,16 @@
  * between them. A submenu opens on hover and on focus.
  */
 
+:root {
+    --kop-hoogte: 96px;
+}
+
 .kop {
     position: sticky;
     top: 0;
     z-index: 30;
-    height: 96px;
-    margin-bottom: -96px;
+    height: var(--kop-hoogte);
+    margin-bottom: calc(-1 * var(--kop-hoogte));
     pointer-events: none;
 }
 
@@ -417,9 +421,8 @@
 /* ---- A phone: the logo on the left, the menu button on the right (mobiel-menu.css) ---- */
 
 @media (max-width: 760px) {
-    .kop {
-        height: 72px;
-        margin-bottom: -72px;
+    :root {
+        --kop-hoogte: 72px;
     }
 
     .kop::before {

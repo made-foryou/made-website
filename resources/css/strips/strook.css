@@ -1,0 +1,287 @@
+/*
+ * What every strip shares (x-site.strip): the room above and below it, the
+ * three grounds an editor chooses from, the frame of a photo, running text
+ * with its lists and tables, the actions and the way back above a hero.
+ */
+
+.strook {
+    padding-block: 80px;
+}
+
+/* The header lies over the first strip, so that strip starts below it. */
+main > .strook:first-child {
+    padding-top: calc(var(--kop-hoogte) + 48px);
+}
+
+/* Lichtbeige is the band of base.css; donkergroen is the dark theme. */
+.strook--donker {
+    --kn-grond: var(--made-nachtgroen);
+
+    background: var(--made-oppervlak);
+}
+
+.strook--donker .lbl {
+    color: var(--made-inhoud-subtiel);
+}
+
+/* ---- Photos: a frame with rounded corners, the photo cut to it around its focal point ---- */
+
+.foto {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--made-radius-l);
+    background: var(--made-oppervlak-verhoogd);
+}
+
+.foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---- The brand mark: nachtgroen with the amber slash, krijt on a dark ground ---- */
+
+.beeldmerk {
+    display: block;
+    flex: none;
+}
+
+.beeldmerk-tegel {
+    fill: var(--made-nachtgroen);
+}
+
+.beeldmerk-streep {
+    stroke: var(--made-amber);
+}
+
+.strook--donker .beeldmerk-tegel {
+    fill: var(--made-krijt);
+}
+
+/* ---- Running text (x-site.rich-text) ---- */
+
+.rt {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.rt > p {
+    max-width: var(--made-maat-tekstregel);
+    color: var(--made-inhoud-zwak);
+}
+
+.rt strong {
+    color: var(--made-inhoud);
+    font-weight: 600;
+}
+
+.rt h3 {
+    margin-top: 8px;
+    font: 600 21px/1.3 var(--font-kop);
+}
+
+.rt > :is(ul, ol) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt > :is(ul, ol) > li {
+    position: relative;
+    max-width: var(--made-maat-tekstregel);
+    padding-left: 20px;
+    color: var(--made-inhoud-zwak);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* The marker of a list is the amber slash of the logo. */
+.rt > ul > li::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--made-accent);
+    transform: skewX(-20deg);
+}
+
+.rt > ol {
+    counter-reset: punt;
+}
+
+.rt > ol > li {
+    padding-left: 28px;
+    counter-increment: punt;
+}
+
+.rt > ol > li::before {
+    content: counter(punt) ".";
+    position: absolute;
+    left: 0;
+    color: var(--made-link);
+    font: 700 15px/1.6 var(--font-kop);
+}
+
+/* ---- Tables: white, with a row of capitals above them ---- */
+
+.tabelwrap {
+    overflow-x: auto;
+    border: 1px solid var(--made-rand);
+    border-radius: var(--made-radius-m);
+    background: var(--made-oppervlak-verhoogd);
+}
+
+.band .tabelwrap {
+    background: var(--made-oppervlak);
+}
+
+.tab {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tab :is(th, td) {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--made-rand);
+    color: var(--made-inhoud-zwak);
+    text-align: left;
+    vertical-align: top;
+}
+
+.tab thead th {
+    border-bottom: 1.5px solid var(--made-rand-sterk);
+    font: 500 11px/1.4 var(--font-tekst);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.tab tbody th {
+    width: 26%;
+    color: var(--made-inhoud);
+    font: 700 16px/1.4 var(--font-kop);
+}
+
+.tab tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.strook--donker .tab :is(th, td) {
+    border-bottom-color: var(--made-nachtgroen);
+}
+
+.strook--donker .tab thead th {
+    border-bottom-color: var(--made-nevel);
+}
+
+/* ---- Actions: buttons and text links side by side ---- */
+
+.acties {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 26px;
+}
+
+/* ---- The way back above a hero: the page above, an amber slash, the page itself ---- */
+
+.kruimel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--made-inhoud-zwak);
+    font: 500 13px/1.4 var(--font-tekst);
+}
+
+.kruimel-terug {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 -4px 0 -7px;
+    padding: 3px 9px 3px 7px;
+    border-radius: 4px;
+    color: var(--made-inhoud);
+    font: 700 13px/1.4 var(--font-kop);
+    text-decoration: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: color .25s ease, box-shadow .2s ease;
+}
+
+.kruimel-terug::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 9px 0 7px;
+    border-radius: 2px;
+    background: var(--made-amber);
+    transform: skewX(-20deg) scaleY(.09);
+    transform-origin: center bottom;
+    transition: transform .38s var(--made-ease), left .38s var(--made-ease), right .38s var(--made-ease);
+}
+
+.kruimel-terug svg {
+    flex: none;
+    transition: transform .35s var(--made-ease);
+}
+
+.kruimel-terug:is(:hover, :focus-visible) {
+    color: var(--made-nachtgroen);
+}
+
+.kruimel-terug:is(:hover, :focus-visible)::before {
+    left: 1px;
+    right: 1px;
+    transform: skewX(-20deg) scaleY(1);
+}
+
+.kruimel-terug:is(:hover, :focus-visible) svg {
+    transform: translateX(-4px);
+}
+
+.kruimel-terug:focus-visible {
+    box-shadow: 0 0 0 2px var(--kn-grond), 0 0 0 4px var(--made-amber), 0 0 0 5px var(--kn-ring);
+}
+
+.kruimel-s {
+    flex: none;
+    display: block;
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--made-amber);
+    transform: skewX(-20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kruimel-terug,
+    .kruimel-terug::before,
+    .kruimel-terug svg {
+        transition-duration: .01s !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .strook {
+        padding-block: 56px;
+    }
+
+    main > .strook:first-child {
+        padding-top: calc(var(--kop-hoogte) + 32px);
+    }
+}

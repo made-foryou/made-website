@@ -1,0 +1,295 @@
+/*
+ * A row of services beside a photo (artboard Elementen / Opsomming-stroken).
+ * On hover the slash of a row turns nachtgroen and its content moves a
+ * little. Home has larger rows, a number in the pill, the codes as big
+ * letters behind the strip and a slanted shape behind the photo.
+ */
+
+.os-kop {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 46px;
+}
+
+.os-g {
+    align-items: start;
+}
+
+.os-g > * {
+    grid-row: 1;
+}
+
+.os-g > .os-lijst {
+    grid-column: 1 / span 6;
+}
+
+.os-g > .os-foto {
+    grid-column: 8 / span 5;
+}
+
+.os-g.is-foto-links > .os-lijst {
+    grid-column: 7 / span 6;
+}
+
+.os-g.is-foto-links > .os-foto {
+    grid-column: 1 / span 5;
+}
+
+.os-g--zonder-foto > .os-lijst {
+    grid-column: 1 / span 8;
+}
+
+.os-foto .foto {
+    aspect-ratio: 4 / 5;
+}
+
+.os-lijst {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dienst {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 26px 0;
+    border-top: 1px solid var(--made-rand);
+}
+
+.dienst:last-child {
+    border-bottom: 1px solid var(--made-rand);
+}
+
+.dienst .k3 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.dienst .k3::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 17px;
+    margin: 0 5px 0 4px;
+    border-radius: 2px;
+    background: var(--made-accent);
+    transform: skewX(-20deg) translateY(1px);
+}
+
+.dienst :is(.klein, .meer) {
+    padding-left: 26px;
+}
+
+.dienst .meer {
+    margin-top: 4px;
+}
+
+.dienst :is(.k3, .klein, .meer) {
+    transition: transform .2s ease;
+}
+
+.dienst .k3::before {
+    transition: background-color .16s ease, transform .2s ease;
+}
+
+.dienst:hover :is(.k3, .klein, .meer) {
+    transform: translateX(6px);
+}
+
+.dienst:hover .k3::before {
+    background: var(--made-inhoud);
+    transform: translateX(-6px) skewX(-20deg) translateY(1px);
+}
+
+/* ---- Home ---- */
+
+.os--home {
+    position: relative;
+    overflow: hidden;
+    padding-block: 96px 104px;
+}
+
+.os--home > .wrap {
+    position: relative;
+}
+
+.letters {
+    position: absolute;
+    right: 28px;
+    bottom: -58px;
+    display: block;
+    color: var(--made-oppervlak);
+    font: 700 400px/.8 var(--font-kop);
+    letter-spacing: -.02em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.band .letters {
+    color: var(--made-krijt);
+}
+
+.os--home:not(.is-foto-links) .letters {
+    right: auto;
+    left: 28px;
+}
+
+.os-home-g {
+    align-items: start;
+}
+
+.os-home-g > * {
+    grid-row: 1;
+}
+
+.os-home-kop {
+    grid-column: 8 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.os-home-lijst {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    padding-top: 38px;
+}
+
+.os-home-g.is-foto-links > .os-home-kop {
+    grid-column: 1 / span 5;
+}
+
+.os-home-g.is-foto-links > .os-home-lijst {
+    grid-column: 7 / span 6;
+}
+
+.os-home-titel {
+    font-size: 44px;
+}
+
+.os-home-beeld {
+    position: relative;
+    margin-top: 18px;
+}
+
+.os-home-beeld .foto {
+    z-index: 1;
+    aspect-ratio: 4 / 3;
+}
+
+.os-home-beeld .hs {
+    top: -90px;
+    right: -12px;
+    width: 84px;
+    height: 400px;
+    background: var(--made-amber);
+}
+
+.os-home-g.is-foto-links .os-home-beeld .hs {
+    top: 25px;
+    right: auto;
+    left: -12px;
+}
+
+.os-home-beeld .tegel {
+    position: absolute;
+    z-index: 2;
+    left: -14px;
+    bottom: -14px;
+}
+
+.os-home-g.is-foto-links .os-home-beeld .tegel {
+    left: auto;
+    right: -14px;
+}
+
+.rij {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px 0;
+    border-top: 1px solid var(--made-rand);
+}
+
+.rij:last-child {
+    border-bottom: 1px solid var(--made-rand);
+}
+
+.rij--groot {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 30px 0;
+}
+
+.rij--groot .vslash {
+    flex: none;
+    width: 8px;
+    height: 30px;
+    margin-top: 3px;
+    transition: background-color .16s ease;
+}
+
+.rij-inhoud {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    transition: transform .2s ease;
+}
+
+.rij--groot:hover .vslash {
+    background: var(--made-inhoud);
+}
+
+.rij--groot:hover .rij-inhoud {
+    transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dienst :is(.k3, .klein, .meer),
+    .dienst .k3::before,
+    .rij-inhoud {
+        transition-duration: .01s !important;
+    }
+
+    .dienst:hover :is(.k3, .klein, .meer),
+    .rij--groot:hover .rij-inhoud {
+        transform: none;
+    }
+
+    .dienst:hover .k3::before {
+        transform: skewX(-20deg) translateY(1px);
+    }
+}
+
+@media (max-width: 760px) {
+    .os-g > *,
+    .os-home-g > * {
+        grid-row: auto;
+    }
+
+    .os--home {
+        padding-block: 56px;
+    }
+
+    .os-home-titel {
+        font-size: 30px;
+    }
+
+    .os-home-lijst {
+        padding-top: 0;
+    }
+
+    .letters {
+        font-size: 220px;
+    }
+
+    .os-home-beeld .hs {
+        display: none;
+    }
+}

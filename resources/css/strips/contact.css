@@ -1,0 +1,192 @@
+/*
+ * Who to reach and the contact form. The form is a white card with the
+ * recipients as choices on top; it stays light on a dark strip.
+ */
+
+.contact {
+    padding-block: 96px;
+}
+
+.contact-g {
+    align-items: start;
+}
+
+.contact-tekst {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contactrijen {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+}
+
+.contactrij {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: baseline;
+    column-gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--made-rand);
+}
+
+.contactrij:last-child {
+    border-bottom: 1px solid var(--made-rand);
+}
+
+.contactrij-naam {
+    font: 700 16px/1.3 var(--font-kop);
+}
+
+.contactrij-naam a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contactrij-naam a:hover {
+    color: var(--made-link);
+}
+
+.contactrij-mail {
+    font-size: 15px;
+}
+
+.contactform {
+    grid-column: 7 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 26px;
+    border: 1px solid var(--made-rand);
+    border-radius: var(--made-radius-l);
+    background: var(--made-oppervlak-verhoogd);
+}
+
+.keuzes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.keuzes legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font: 600 15px/1.4 var(--font-tekst);
+}
+
+.keuzes-rij,
+.velden-rij {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.velden-rij {
+    gap: 18px;
+}
+
+.keuze {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--made-rand-sterk);
+    border-radius: var(--made-radius-s);
+    background: var(--made-oppervlak);
+    cursor: pointer;
+}
+
+.keuze:has(input:checked) {
+    padding: 13.5px 15.5px;
+    border: 2px solid var(--made-inhoud);
+}
+
+.keuze input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    accent-color: var(--made-nachtgroen);
+}
+
+.keuze b {
+    display: block;
+    color: var(--made-inhoud);
+    font: 700 16px/1.3 var(--font-kop);
+}
+
+.keuze small {
+    display: block;
+    color: var(--made-inhoud-zwak);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.veld {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.veld label {
+    color: var(--made-inhoud);
+    font: 600 15px/1.4 var(--font-tekst);
+}
+
+.veld :is(input, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--made-rand-sterk);
+    border-radius: var(--made-radius-s);
+    background: var(--made-oppervlak);
+    color: var(--made-inhoud);
+    font: 400 15px/1.4 var(--font-tekst);
+}
+
+.veld :is(input, textarea)::placeholder {
+    color: var(--made-inhoud-zwak);
+}
+
+.veld :is(input, textarea):focus {
+    border-color: var(--made-accent);
+    outline: 2px solid var(--made-focus);
+    outline-offset: 2px;
+}
+
+.contactform-voet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.contactform-voet .bij {
+    max-width: 32ch;
+}
+
+@media (max-width: 760px) {
+    .contact {
+        padding-block: 56px;
+    }
+
+    .contactrij {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+    }
+
+    .keuzes-rij,
+    .velden-rij {
+        grid-template-columns: 1fr;
+    }
+}

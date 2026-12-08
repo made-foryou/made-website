@@ -1,0 +1,60 @@
+/*
+ * A wide photo (eight columns, 16:9) with the brand mark on its corner and a
+ * short description beside it, aligned to the bottom.
+ */
+
+.fo-g {
+    align-items: end;
+}
+
+.fo-g > * {
+    grid-row: 1;
+}
+
+.fo-beeld {
+    position: relative;
+    grid-column: 1 / span 8;
+}
+
+.fo-beeld .foto {
+    aspect-ratio: 16 / 9;
+}
+
+.fo-tekst {
+    grid-column: 10 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 8px;
+}
+
+.fo-g.is-foto-rechts > .fo-beeld {
+    grid-column: 5 / span 8;
+}
+
+.fo-g.is-foto-rechts > .fo-tekst {
+    grid-column: 1 / span 3;
+}
+
+.fo-merk {
+    position: absolute;
+    z-index: 2;
+    left: -14px;
+    bottom: -14px;
+    display: inline-flex;
+}
+
+.is-foto-rechts .fo-merk {
+    left: auto;
+    right: -14px;
+}
+
+@media (max-width: 760px) {
+    .fo-g > * {
+        grid-row: auto;
+    }
+
+    .fo-tekst {
+        margin-top: 26px;
+    }
+}

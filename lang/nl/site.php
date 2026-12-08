@@ -14,6 +14,7 @@ return [
     'open_menu' => 'Menu openen',
     'close_menu' => 'Menu sluiten',
     'all_services' => 'Bekijk alle diensten',
+    'breadcrumb' => 'Kruimelpad',
 
     'contact' => 'Contact',
     'contact_us' => 'Neem contact op',
@@ -39,6 +40,29 @@ return [
         '/over-ons/muriel' => 'MA / SEO-specialist',
         '/over-ons/menno' => 'DE / Developer',
     ],
+
+    // The people of the contact strip (App\Contact\Actions\ListContactPeople), by the key of their group.
+    'contact_people' => [
+        'general' => 'Algemeen',
+        'roles' => [
+            'algemeen' => 'Nog niet zeker wie je nodig hebt?',
+            'marketing' => 'SEO-specialist en online marketeer',
+            'development' => 'Full-stack webdeveloper',
+        ],
+    ],
+
+    'contact_form' => [
+        'recipient' => 'Naar wie gaat je bericht?',
+        'name' => 'Naam',
+        'name_placeholder' => 'Je naam',
+        'email' => 'E-mailadres',
+        'email_placeholder' => 'naam@bedrijf.nl',
+        'message' => 'Waar kunnen we mee helpen?',
+        'privacy' => 'We gebruiken je gegevens alleen om je te antwoorden.',
+        'send' => 'Stuur je bericht',
+    ],
+
+    'read_more_about' => 'Lees meer over :name',
 
     'footer' => [
         'general' => 'Algemeen',

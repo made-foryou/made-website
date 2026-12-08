@@ -1,0 +1,138 @@
+/*
+ * Running text (artboard Elementen / Tekst-stroken). One column, text with a
+ * photo (a standing photo leaves the text seven columns, a lying one five),
+ * or two texts side by side under one heading.
+ */
+
+.ts-kop {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ts-een {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* With a table or a list in it, the text of one column runs over the full width. */
+.rt--breed > p,
+.rt--breed > :is(ul, ol) > li {
+    max-width: none;
+}
+
+.ts-tekst {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.ts-actie {
+    margin-top: 8px;
+}
+
+.ts-g {
+    align-items: center;
+}
+
+.ts-g > * {
+    grid-row: 1;
+}
+
+.ts-g--staand > .ts-foto {
+    grid-column: 1 / span 4;
+}
+
+.ts-g--staand > .ts-tekst {
+    grid-column: 6 / span 7;
+}
+
+.ts-g--liggend > .ts-foto {
+    grid-column: 1 / span 6;
+}
+
+.ts-g--liggend > .ts-tekst {
+    grid-column: 8 / span 5;
+}
+
+.ts-g--staand.is-foto-rechts > .ts-tekst {
+    grid-column: 1 / span 7;
+}
+
+.ts-g--staand.is-foto-rechts > .ts-foto {
+    grid-column: 9 / span 4;
+}
+
+.ts-g--liggend.is-foto-rechts > .ts-tekst {
+    grid-column: 1 / span 5;
+}
+
+.ts-g--liggend.is-foto-rechts > .ts-foto {
+    grid-column: 7 / span 6;
+}
+
+.ts-g--zonder-foto > .ts-tekst {
+    grid-column: 1 / span 8;
+}
+
+.ts-g--staand .ts-foto .foto {
+    aspect-ratio: 4 / 5;
+}
+
+.ts-g--liggend .ts-foto .foto {
+    aspect-ratio: 4 / 3;
+}
+
+.ts-foto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* The caption under a photo: two slashes and a label. */
+.ts-bijschrift {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ts-bijschrift .vslash {
+    flex: none;
+    width: 8px;
+    height: 34px;
+}
+
+.ts-bijschrift .vslash:first-child {
+    background: var(--made-inhoud);
+}
+
+.ts-bijschrift .lbl {
+    margin-left: 4px;
+}
+
+.ts-kop--duo {
+    margin-bottom: 26px;
+}
+
+.ts-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 80px;
+    align-items: start;
+}
+
+.ts-duo + .ts-actie {
+    margin-top: 34px;
+}
+
+@media (max-width: 760px) {
+    .ts-g > * {
+        grid-row: auto;
+    }
+
+    .ts-duo {
+        grid-template-columns: 1fr;
+    }
+}
