@@ -18,6 +18,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - Velden die meer stroken delen komen uit `App\Cms\Fields\StripFields`: `achtergrond` (beige, lichtbeige of donkergroen), `codes` (het blokje MA, DE of MA/DE voor het label) en `label`.
   - De groepen in de catalogus van het CMS staan in `config/made-cms-package.php` (`strips.categories`).
   - De view zet de strook in `<x-site.strip>`; dat geeft de achtergrond, `data-cms-strip` en de `.wrap`. Kleine bouwstenen staan in `resources/views/components/site` (`photo`, `rich-text`, `strip-label`, `actions`, `breadcrumb`).
+  - Een foto staat in `<x-site.photo>` met de vorm van zijn kader (`:ratio="4 / 5"`) en de breedte van het kader in `sizes`. De component (`App\View\Components\Site\Photo`) geeft het kader die vorm en vergroot `sizes` voor een foto die breder is dan het kader (`object-fit: cover` tekent hem breder), zodat de browser een groot genoeg bestand kiest. Zet de vorm van een kader dus niet in de CSS.
   - De header ligt over de eerste strook heen: `--kop-hoogte` (in `layout/kop.css`) geeft de eerste strook van `main` haar ruimte bovenin.
   - Een pagina onder een andere pagina krijgt in de hero een kruimelpad terug naar die pagina (`BuildBreadcrumb`).
   - De contactstrook haalt de mensen en mailadressen uit `config/site.php` (`ListContactPeople` in `app/Contact`). Het formulier verstuurt nog niets.

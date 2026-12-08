@@ -34,7 +34,7 @@
                 @if ($strip->foto)
                     <div class="os-home-beeld">
                         <span @class(['hs', 'an-pil-op' => $photoLeft, 'an-pil-neer' => ! $photoLeft]) aria-hidden="true"></span>
-                        <x-site.photo :image="$strip->foto" field="foto" class="an-fade" sizes="(max-width: 760px) 100vw, 460px" />
+                        <x-site.photo :image="$strip->foto" field="foto" class="an-fade" :ratio="4 / 3" sizes="(max-width: 760px) 100vw, 460px" />
                         @if ($codes)
                             <span class="tegel an-pop" aria-hidden="true">{{ $codes }}</span>
                         @endif
@@ -84,7 +84,7 @@
 
             @if ($strip->foto)
                 <div class="os-foto">
-                    <x-site.photo :image="$strip->foto" field="foto" class="an-fade" sizes="(max-width: 760px) 100vw, 460px" />
+                    <x-site.photo :image="$strip->foto" field="foto" class="an-fade" :ratio="4 / 5" sizes="(max-width: 760px) 100vw, 460px" />
                 </div>
             @endif
         </div>

@@ -40,10 +40,6 @@
     grid-column: 1 / span 8;
 }
 
-.os-foto .foto {
-    aspect-ratio: 4 / 5;
-}
-
 .os-lijst {
     display: flex;
     flex-direction: column;
@@ -178,7 +174,6 @@
 
 .os-home-beeld .foto {
     z-index: 1;
-    aspect-ratio: 4 / 3;
 }
 
 .os-home-beeld .hs {

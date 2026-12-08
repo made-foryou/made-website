@@ -12,7 +12,7 @@
     <div @class(['g', 'pn-g', 'is-foto-rechts' => $photoRight, 'pn-g--zonder-foto' => ! $strip->foto])>
         @if ($strip->foto)
             <div class="pn-foto">
-                <x-site.photo :image="$strip->foto" field="foto" :class="$photoRight ? 'an-fade' : 'an-foto'" sizes="(max-width: 760px) 100vw, 740px" />
+                <x-site.photo :image="$strip->foto" field="foto" :class="$photoRight ? 'an-fade' : 'an-foto'" :ratio="16 / 10" sizes="(max-width: 760px) 100vw, 740px" />
             </div>
         @endif
 

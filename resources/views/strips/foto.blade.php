@@ -5,7 +5,7 @@
 <x-site.strip :strip="$strip" class="fo">
     <div @class(['g', 'fo-g', 'is-foto-rechts' => $strip->fotokant === 'rechts'])>
         <div class="fo-beeld">
-            <x-site.photo :image="$strip->foto" field="foto" class="an-fade" sizes="(max-width: 760px) 100vw, 740px" />
+            <x-site.photo :image="$strip->foto" field="foto" class="an-fade" :ratio="16 / 9" sizes="(max-width: 760px) 100vw, 740px" />
             <span class="fo-merk an-pop" aria-hidden="true"><x-site.brand-mark :size="64" /></span>
         </div>
 
