@@ -1,0 +1,356 @@
+/*
+ * The 404 (artboard 404 / Pagina niet gevonden). It opens as a hero, with a
+ * big 404 behind it and a laptop beside the text: on its screen the address
+ * that was not found and search results that do lead somewhere, with
+ * Muriël and Menno on its corners. Below it every service in its group
+ * (strips/alle-diensten.css).
+ */
+
+.top404 {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 96px;
+}
+
+.top404 > .wrap {
+    position: relative;
+}
+
+.top404 .letters {
+    right: auto;
+    left: -24px;
+    bottom: -60px;
+    color: var(--made-oppervlak-verhoogd);
+    font-size: 300px;
+    white-space: nowrap;
+}
+
+.top404-g > .hero-tekst {
+    grid-column: 1 / span 5;
+    gap: 24px;
+}
+
+.top404-g > .hero-media {
+    position: relative;
+    grid-column: 7 / span 6;
+    padding: 30px 0 40px;
+}
+
+.top404 .hero-acties {
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.top404 + .band {
+    padding-block: 64px 72px;
+}
+
+/* ---- The laptop: a nachtgroen screen on a base ---- */
+
+.laptop {
+    position: relative;
+    z-index: 2;
+    margin: 0 34px;
+}
+
+.scherm {
+    padding: 14px 14px 18px;
+    border-radius: 24px 24px 8px 8px;
+    background: var(--made-nachtgroen);
+}
+
+.scherm-in {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--made-wit);
+}
+
+.balkje {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--made-lijn);
+    background: var(--made-krijt);
+}
+
+.balkje i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--made-lijn);
+}
+
+.adres {
+    flex: 1;
+    overflow: hidden;
+    margin-left: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--made-lijn);
+    border-radius: 999px;
+    background: var(--made-wit);
+    color: var(--made-wad);
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.adres s {
+    color: var(--made-fout);
+    text-decoration-thickness: 1.5px;
+}
+
+.zoek {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 22px 4px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--made-lijn);
+    border-radius: 999px;
+    color: var(--made-nachtgroen);
+    font-size: 15px;
+}
+
+.zoek svg {
+    flex: none;
+    color: var(--made-wad);
+}
+
+.zoek-steel {
+    stroke: var(--made-amber);
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -3px;
+    background: var(--made-amber);
+}
+
+.telling {
+    margin: 6px 22px 2px 38px;
+    color: var(--made-wad);
+    font-size: 12px;
+}
+
+.res {
+    margin: 0;
+    padding: 4px 0 10px;
+    list-style: none;
+}
+
+.res li {
+    padding: 9px 22px 9px 38px;
+}
+
+.res p {
+    margin: 0;
+    color: var(--made-steen);
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.res .pad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--made-wad);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.res .pad .label-pil {
+    min-width: 24px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 6px;
+    font-size: 9px;
+    letter-spacing: .06em;
+}
+
+.res a {
+    display: inline-block;
+    margin: 3px 0 2px;
+    color: var(--made-amber-donker);
+    font: 700 18px/1.3 var(--font-kop);
+    text-decoration: none;
+}
+
+.res a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--made-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.res a:focus-visible,
+.pagineer a:focus-visible {
+    outline: 2px solid var(--made-focus);
+    outline-offset: 2px;
+}
+
+/* "Maaaade", as the pages of a search engine. */
+.pagineer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 0 16px;
+    color: var(--made-nachtgroen);
+    font: 700 22px/1 var(--font-kop);
+}
+
+.pagineer .a {
+    color: var(--made-amber);
+}
+
+.pagineer a {
+    margin-left: 14px;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--made-amber);
+    color: var(--made-amber-donker);
+    font: 600 12px/1 var(--font-tekst);
+    text-decoration: none;
+}
+
+.basis {
+    position: relative;
+    height: 18px;
+    margin: 0 -7%;
+    border-radius: 3px 3px 22px 22px;
+    background: var(--made-nachtgroen-vlak);
+}
+
+.basis::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16%;
+    height: 7px;
+    border-radius: 0 0 8px 8px;
+    background: var(--made-nachtgroen);
+    transform: translateX(-50%);
+}
+
+/* ---- Muriël and Menno on the corners of the laptop ---- */
+
+.wie-kaart {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 260px;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid var(--made-lijn);
+    border-radius: 16px;
+    background: var(--made-wit);
+}
+
+.wie-kaart--boven {
+    top: -8px;
+    left: -6px;
+}
+
+.wie-kaart--onder {
+    right: -10px;
+    bottom: 0;
+}
+
+.wie-kaart .tegel {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    font-size: 13px;
+}
+
+.wie-kaart--onder .tegel {
+    background: var(--made-amber);
+    color: var(--made-nachtgroen);
+}
+
+.wie-kaart p {
+    margin: 0;
+    color: var(--made-nachtgroen);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.wie-kaart b {
+    display: block;
+    color: var(--made-steen);
+    font: 500 11px/1.4 var(--font-tekst);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* ---- Coming in, after the text of the hero (components/beweging.css) ---- */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .top404 h1 {
+        --d: .2s;
+    }
+
+    .top404 .laptop {
+        --d: .3s;
+    }
+
+    .wie-kaart--boven {
+        --d: 1s;
+    }
+
+    .wie-kaart--onder {
+        --d: 1.15s;
+    }
+
+    .beweging .cursor {
+        animation: knipper 1s steps(1) infinite;
+    }
+}
+
+@keyframes knipper {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .top404,
+    .top404 + .band {
+        padding-bottom: 56px;
+    }
+
+    .top404 + .band {
+        padding-top: 56px;
+    }
+
+    .top404 .letters {
+        display: none;
+    }
+
+    .top404-g > .hero-media {
+        padding: 0;
+    }
+
+    .laptop {
+        margin: 0;
+    }
+
+    .basis {
+        margin: 0 -3%;
+    }
+
+    .wie-kaart {
+        position: static;
+        margin-top: 14px;
+    }
+}

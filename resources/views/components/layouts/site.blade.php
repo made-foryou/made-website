@@ -6,6 +6,8 @@
 
         @if ($page)
             <x-made-cms::meta :page="$page" />
+        @elseif ($title)
+            <title>{{ $title }}</title>
         @endif
 
         {{-- The scripts only add to what works without them: the menu button of a phone shows only with them. --}}

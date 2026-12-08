@@ -30,3 +30,6 @@
 @import './strips/personen.css';
 @import './strips/alle-diensten.css';
 @import './strips/contact.css';
+
+/* Last: the 404 opens as a hero and changes some of its strips. */
+@import './layout/niet-gevonden.css';
