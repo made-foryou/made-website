@@ -269,7 +269,7 @@ return [
     'strips' => [
         'path' => app_path('Cms/Strips'),
         'namespace' => 'App\\Cms\\Strips',
-        'categories' => [],
+        'categories' => ['Begin van de pagina', 'Tekst en beeld', 'Lijsten en stappen', 'Diensten, mensen en contact'],
     ],
 
     /*

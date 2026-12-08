@@ -1,0 +1,110 @@
+/*
+ * A wide photo (eight columns, 16:10) with a panel of six columns half over
+ * it (artboard Elementen / Paneel-stroken). On a phone the panel lies under
+ * the photo, pulled up over its edge.
+ */
+
+.pn {
+    padding-block: 96px 104px;
+}
+
+.pn-g {
+    align-items: center;
+    row-gap: 0;
+}
+
+.pn-g > * {
+    grid-row: 1;
+}
+
+.pn-foto {
+    grid-column: 1 / span 8;
+}
+
+.pn-foto .foto {
+    aspect-ratio: 16 / 10;
+}
+
+.paneel {
+    position: relative;
+    z-index: 2;
+    grid-column: 7 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px;
+    border: 1px solid var(--made-rand);
+    border-radius: var(--made-radius-l);
+    background: var(--made-oppervlak-verhoogd);
+}
+
+.pn-g.is-foto-rechts > .pn-foto {
+    grid-column: 5 / span 8;
+}
+
+.pn-g.is-foto-rechts > .paneel {
+    grid-column: 1 / span 6;
+}
+
+.pn-g--zonder-foto > .paneel {
+    grid-column: 1 / span 8;
+}
+
+/* A dark panel is nachtgroen; on a dark strip it turns a shade lighter, so it stands apart. */
+.paneel--donker {
+    border-color: var(--made-nachtgroen);
+    background: var(--made-nachtgroen);
+}
+
+.strook--donker .paneel--donker {
+    border-color: var(--made-nachtgroen-vlak);
+    background: var(--made-nachtgroen-vlak);
+}
+
+.band .paneel.op-licht {
+    background: var(--made-krijt);
+}
+
+.paneel-tegels {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+}
+
+.paneel-tegels .vslash {
+    width: 9px;
+    height: 44px;
+}
+
+.paneel--donker .tegel {
+    background: var(--made-nachtgroen-vlak);
+    color: var(--made-krijt);
+}
+
+.strook--donker .paneel--donker .tegel {
+    background: var(--made-nachtgroen);
+}
+
+.paneel--donker .lbl {
+    color: var(--made-inhoud-subtiel);
+}
+
+.paneel-actie {
+    margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+    .pn {
+        padding-block: 56px;
+    }
+
+    .pn-g > * {
+        grid-row: auto;
+    }
+
+    .paneel {
+        margin: -44px 12px 0;
+        padding: 28px;
+    }
+}

@@ -106,3 +106,21 @@
     --kn-grond: var(--made-nachtgroen);
     --kn-ring: transparent;
 }
+
+/*
+ * The light theme again, for something light on a dark ground: a white
+ * panel or the contact form on a dark strip.
+ */
+.op-licht {
+    --made-oppervlak: var(--made-krijt);
+    --made-oppervlak-verhoogd: var(--made-wit);
+    --made-inhoud: var(--made-nachtgroen);
+    --made-inhoud-zwak: var(--made-steen);
+    --made-inhoud-subtiel: var(--made-wad);
+    --made-rand: var(--made-lijn);
+    --made-link: var(--made-amber-donker);
+    --kn-grond: var(--made-wit);
+    --kn-ring: var(--made-nachtgroen);
+
+    color: var(--made-inhoud);
+}

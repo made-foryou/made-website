@@ -1,0 +1,157 @@
+/*
+ * A card per person (artboard Over ons): the photo with the tile of their
+ * group beside the text. On hover the card rises, the tile turns amber and
+ * the arrow of its link moves on.
+ */
+
+.personen {
+    padding-block: 96px;
+}
+
+.personen-kop {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 46px;
+}
+
+.personen-g {
+    align-items: stretch;
+}
+
+.personen-plek {
+    grid-column: span 6;
+    display: flex;
+}
+
+.persoonkaart {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--made-rand);
+    border-radius: var(--made-radius-l);
+    background: var(--made-oppervlak-verhoogd);
+    color: var(--made-inhoud);
+    text-decoration: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: transform .35s var(--made-ease), border-color .3s ease, box-shadow .2s ease;
+}
+
+.persoonkaart:hover {
+    border-color: var(--made-inhoud);
+    color: var(--made-inhoud);
+    transform: translateY(-6px);
+}
+
+.persoonkaart:active {
+    transform: translateY(-2px);
+}
+
+.persoonkaart:focus-visible {
+    border-color: var(--made-inhoud);
+    box-shadow: 0 0 0 2px var(--kn-grond), 0 0 0 4px var(--made-amber), 0 0 0 5px var(--kn-ring);
+}
+
+.persoonkaart-foto {
+    position: relative;
+    flex: 0 0 42%;
+    min-height: 380px;
+    overflow: hidden;
+    background: var(--made-oppervlak);
+}
+
+.persoonkaart-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.persoonkaart-foto .tegel {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.persoonkaart:is(:hover, :focus-visible) .tegel {
+    background: var(--made-amber);
+    color: var(--made-nachtgroen);
+}
+
+.persoonkaart-tekst {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 34px 30px 28px;
+}
+
+.persoonkaart-tekst :is(.k2, .bij, .klein) {
+    display: block;
+}
+
+.persoonkaart-tekst .klein {
+    margin-top: 6px;
+}
+
+.persoonkaart-meer {
+    display: block;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.persoonkaart .kn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.persoonkaart .kn-link svg {
+    transition: transform .35s var(--made-ease);
+}
+
+.persoonkaart:is(:hover, :focus-visible) .kn-link {
+    color: var(--made-nachtgroen);
+}
+
+.persoonkaart:is(:hover, :focus-visible) .kn-link::before {
+    left: 1px;
+    right: 1px;
+    transform: translateX(-5px) skewX(-20deg) scaleY(1);
+}
+
+.persoonkaart:is(:hover, :focus-visible) .kn-link svg {
+    transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .persoonkaart,
+    .persoonkaart .kn-link svg {
+        transition-duration: .01s !important;
+    }
+
+    .persoonkaart:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .personen {
+        padding-block: 56px;
+    }
+
+    .persoonkaart {
+        flex-direction: column;
+    }
+
+    .persoonkaart-foto {
+        flex: none;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+}
