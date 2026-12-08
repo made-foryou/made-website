@@ -26,12 +26,31 @@ main > .strook:first-child {
 
 /* ---- Photos: a frame with rounded corners, the photo cut to it around its focal point ---- */
 
-/* The shape of a frame comes from the view (App\View\Components\Site\Photo), which needs it for the srcset too. */
+/*
+ * The shape of a frame comes from the view (App\View\Components\Site\Photo), which needs it for the srcset too.
+ * So the frame stands before its photo is in, with a line around it (artboard Elementen / Foto's laden). Until the
+ * photo is in, the frame breathes from --foto-grond to --foto-adem; then .is-geladen fades the photo in, without
+ * sliding or zooming. A photo that does not load leaves the frame with its alt text in it (.is-mislukt). Both come
+ * from the script in the layout, which also sets .js: without it, a photo shows as the browser loads it.
+ */
 .foto {
+    --foto-grond: var(--made-oppervlak-verhoogd);
+    --foto-adem: var(--made-rand);
+
     position: relative;
     overflow: hidden;
     border-radius: var(--made-radius-l);
-    background: var(--made-oppervlak-verhoogd);
+    background: var(--foto-grond);
+    box-shadow: inset 0 0 0 1px var(--made-rand);
+}
+
+/* On a band the frame is krijt, as the empty frames of the design are. */
+.band .foto {
+    --foto-grond: var(--made-oppervlak);
+}
+
+.op-donker .foto {
+    --foto-adem: var(--made-nachtgroen-diep);
 }
 
 .foto img {
@@ -40,6 +59,69 @@ main > .strook:first-child {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: opacity .5s ease-out;
+}
+
+/* Only with .beweging: in the edit mode of the CMS a photo shows as the browser loads it. */
+.js.beweging .foto:not(.is-geladen, .is-mislukt) img {
+    opacity: 0;
+    transition: none;
+}
+
+.foto-mislukt {
+    display: none;
+}
+
+/* It lies over the broken image, which keeps its alt text for a screen reader. */
+.foto.is-mislukt .foto-mislukt {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px;
+    border-radius: inherit;
+    background: var(--foto-grond);
+    box-shadow: inset 0 0 0 1px var(--made-rand);
+    text-align: center;
+}
+
+.foto-alt {
+    max-width: 26ch;
+    margin: 0;
+    color: var(--made-inhoud-zwak);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* The breath is a layer in --foto-adem, so the frame keeps its own in-animation (components/beweging.css). */
+@media (prefers-reduced-motion: no-preference) {
+    .js.beweging .foto:not(.is-geladen, .is-mislukt)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--foto-adem);
+        animation: foto-adem 1.6s ease-in-out infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foto img {
+        transition-duration: .01s;
+    }
+}
+
+@keyframes foto-adem {
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
 
 /* ---- The brand mark: nachtgroen with the amber slash, krijt on a dark ground ---- */
