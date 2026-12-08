@@ -13,6 +13,22 @@
         {{-- The scripts only add to what works without them: the menu button of a phone shows only with them. --}}
         <script>document.documentElement.classList.add('js');</script>
 
+        {{--
+            A photo breathes in its frame until it is in, and then fades in (strips/strook.css). This marks the frame
+            of a photo that came in or failed, listening from before the first photo: a module runs only once the page
+            is read, and on a slow connection the photo would show half by then.
+        --}}
+        <script>
+            for (const type of ['load', 'error']) {
+                document.addEventListener(type, ({ target }) => {
+                    if (target instanceof HTMLImageElement && target.matches('.foto > img')) {
+                        target.parentElement.classList.toggle('is-geladen', type === 'load');
+                        target.parentElement.classList.toggle('is-mislukt', type === 'error');
+                    }
+                }, true);
+            }
+        </script>
+
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>

@@ -100,6 +100,11 @@ return [
 
     'read_more_about' => 'Lees meer over :name',
 
+    // A photo that does not load (artboard Elementen / Foto's laden).
+    'photo' => [
+        'failed' => 'Foto niet geladen',
+    ],
+
     'cookies' => [
         'label' => 'Cookies',
         'heading' => 'Mag Google Analytics meekijken?',
