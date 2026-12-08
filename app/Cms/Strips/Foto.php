@@ -35,6 +35,11 @@ final class Foto extends StripType
         return 'Tekst en beeld';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/foto.webp';
+    }
+
     public function fields(): array
     {
         return [

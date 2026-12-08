@@ -34,6 +34,11 @@ final class Feiten extends StripType
         return 'Begin van de pagina';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/feiten.webp';
+    }
+
     public function fields(): array
     {
         return [

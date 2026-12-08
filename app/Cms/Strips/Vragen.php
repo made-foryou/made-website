@@ -37,6 +37,11 @@ final class Vragen extends StripType
         return 'Lijsten en stappen';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/vragen.webp';
+    }
+
     public function fields(): array
     {
         return [

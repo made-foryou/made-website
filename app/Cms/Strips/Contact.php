@@ -37,6 +37,11 @@ final class Contact extends StripType
         return 'Diensten, mensen en contact';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/contact.webp';
+    }
+
     public function fields(): array
     {
         return [

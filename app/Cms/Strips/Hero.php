@@ -47,6 +47,11 @@ final class Hero extends StripType
         return 'Begin van de pagina';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/hero.webp';
+    }
+
     public function fields(): array
     {
         return [

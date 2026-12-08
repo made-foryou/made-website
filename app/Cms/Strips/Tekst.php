@@ -46,6 +46,11 @@ final class Tekst extends StripType
         return 'Tekst en beeld';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/tekst.webp';
+    }
+
     public function fields(): array
     {
         return [

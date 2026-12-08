@@ -41,6 +41,11 @@ final class Stappen extends StripType
         return 'Lijsten en stappen';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/stappen.webp';
+    }
+
     public function fields(): array
     {
         return [
