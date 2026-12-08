@@ -34,7 +34,10 @@ final class Site extends Component
      */
     public readonly ?string $tagManager;
 
-    public function __construct(public readonly ?Page $page = null)
+    /**
+     * @param  string|null  $title  the title of a page that does not come from the CMS, such as the 404
+     */
+    public function __construct(public readonly ?Page $page = null, public readonly ?string $title = null)
     {
         $this->navigation = BuildNavigation::make()->handle($page?->route?->path);
         $this->moves = ! (app(EditMode::class)->active && Request::query(ResolvePage::QUERY) === ResolvePage::EDIT);

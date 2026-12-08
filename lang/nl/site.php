@@ -120,4 +120,46 @@ return [
         'privacy' => 'Privacyverklaring',
     ],
 
+    // The page for an address without a page (artboard 404 / Pagina niet gevonden).
+    'not_found' => [
+        'title' => 'Pagina niet gevonden | MADE',
+        'label' => 'Foutcode 404 / niet gevonden',
+        'heading' => 'Deze pagina is niet *gevonden*.',
+        'intro' => 'Ironisch, voor een SEO-specialist. Muriël zoekt al uit waar het misging en Menno zet een doorverwijzing klaar.',
+        'text' => 'Ondertussen hebben we wel een paar resultaten voor je. Die werken gewoon.',
+        'home' => 'Terug naar home',
+        'services' => 'Alle diensten',
+        'search' => 'waar was ik naar op zoek',
+        'count' => 'Ongeveer 8 resultaten (0,404 seconden)',
+        'results_label' => 'Misschien zocht je dit',
+        'more' => 'Meer resultaten',
+        'further' => 'Of zoek zelf even *verder*',
+
+        // What the person behind a group of services (config site.services) says about the missing page.
+        'notes' => [
+            'marketing' => 'Deze zet ik in het rapport.',
+            'development' => 'Doorverwijzing staat al klaar.',
+        ],
+
+        // The search results on the screen, per path. Only a page that is in the menu of a group of services shows.
+        'results' => [
+            '/diensten/seo-en-geo' => [
+                'title' => 'SEO en GEO: gevonden worden',
+                'text' => 'In Google én in AI-tools. Deze pagina wordt in elk geval wél gevonden.',
+            ],
+            '/diensten/maatwerk-website' => [
+                'title' => 'Maatwerk website laten maken',
+                'text' => 'Een website om jouw bedrijf heen gebouwd. Met links die nergens doodlopen.',
+            ],
+            '/diensten/websitebeheer' => [
+                'title' => 'Websitebeheer voor een vast bedrag',
+                'text' => 'Updates, back-ups en kapotte links repareren. Zoals deze dus.',
+            ],
+            '/diensten/copywriter' => [
+                'title' => 'Copywriter en tekstschrijver',
+                'text' => 'Teksten die op de juiste plek staan, en daar ook blijven staan.',
+            ],
+        ],
+    ],
+
 ];
