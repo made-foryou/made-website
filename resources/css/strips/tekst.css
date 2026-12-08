@@ -77,14 +77,6 @@
     grid-column: 1 / span 8;
 }
 
-.ts-g--staand .ts-foto .foto {
-    aspect-ratio: 4 / 5;
-}
-
-.ts-g--liggend .ts-foto .foto {
-    aspect-ratio: 4 / 3;
-}
-
 .ts-foto {
     display: flex;
     flex-direction: column;

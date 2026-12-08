@@ -1,15 +1,12 @@
-@props(['image', 'field' => null, 'sizes' => '100vw', 'eager' => false])
-
 {{--
-    A photo of the media library in the frame of the design (.foto), cut to
-    the frame around its focal point. The frame gives it its shape; without
-    an image there is no frame either.
+    A photo of the media library in the frame of the design (.foto), with the
+    shape the strip gives it (App\View\Components\Site\Photo).
 --}}
 @if (is_array($image))
-    <div {{ $attributes->class(['foto', 'foto--beeld']) }}>
+    <div {{ $attributes->class(['foto', 'foto--beeld'])->merge(['style' => "aspect-ratio: {$ratio}"]) }}>
         <img
             src="{{ $image['url'] }}"
-            @if ($image['srcset']) srcset="{{ $image['srcset'] }}" sizes="{{ $sizes }}" @endif
+            @if ($image['srcset']) srcset="{{ $image['srcset'] }}" sizes="{{ $drawnSizes }}" @endif
             alt="{{ $image['alt'] }}"
             @if ($image['width'] && $image['height']) width="{{ $image['width'] }}" height="{{ $image['height'] }}" @endif
             @unless ($eager) loading="lazy" @endunless

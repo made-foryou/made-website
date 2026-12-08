@@ -1,0 +1,457 @@
+/*
+ * Coming in: the in-animations of the design. A view marks what moves with a
+ * class an-…; running text with .an-tekst moves by paragraph, list item and
+ * table row.
+ *
+ * The hero at the top of a page plays as the page opens, each part after its
+ * own delay (--d). Every other strip plays along with the scroll:
+ * resources/js/modules/strips.js marks it .scrub and gives each part its
+ * progress in --t, from 0s to 1s. A part starts as its top passes 96% of the
+ * window and stands in place at 54%; scrolling back up undoes it.
+ *
+ * Only on a screen, with .beweging on <html> (the layout leaves it out in the
+ * edit mode of the CMS) and without reduced motion. Without scripts the hero
+ * still plays and every other strip simply stands there.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* ---- On time: the hero at the top of the page ---- */
+
+    .beweging main > .hero:first-child :is([class^="an-"], [class*=" an-"]),
+    .beweging main > .hero:first-child .an-foto img,
+    .beweging main > .hero:first-child .hero-kop em::after {
+        animation-duration: .9s;
+        animation-timing-function: var(--made-ease);
+        animation-fill-mode: both;
+        animation-delay: var(--d, 0s);
+    }
+
+    .beweging main > .hero:first-child .an-fade {
+        animation-duration: 1.1s;
+        animation-timing-function: ease-out;
+    }
+
+    .beweging main > .hero:first-child .an-pop {
+        animation-duration: .6s;
+    }
+
+    .beweging main > .hero:first-child .an-foto img {
+        animation-duration: 1.6s;
+    }
+
+    .beweging main > .hero:first-child .sfeer {
+        animation-duration: 1.4s;
+    }
+
+    /* The amber line under the emphasis draws itself once the heading stands. */
+    .beweging main > .hero:first-child .hero-kop em::after {
+        animation-name: in-onderstreep;
+        animation-duration: .6s;
+        animation-delay: 1s;
+    }
+
+    .hero .kruimel {
+        --d: 0s;
+    }
+
+    .hero .hero-tekst > :is(.label, .lbl) {
+        --d: .1s;
+    }
+
+    .hero .hero-kop {
+        --d: .2s;
+    }
+
+    .hero .intro {
+        --d: .4s;
+    }
+
+    .hero .tekst {
+        --d: .5s;
+    }
+
+    .hero .hero-acties {
+        --d: .6s;
+    }
+
+    .hero :is(.hero-foto, .duo-hoofd, .collage-hoofd) {
+        --d: .3s;
+    }
+
+    .hero .ck-1 {
+        --d: .55s;
+    }
+
+    .hero .duo-klein {
+        --d: .6s;
+    }
+
+    .hero .ck-2 {
+        --d: .7s;
+    }
+
+    .hero .hero-bijschrift {
+        --d: .9s;
+    }
+
+    .hero .enkel-tegel {
+        --d: .95s;
+    }
+
+    .hero .klein-tegel--onder {
+        --d: 1s;
+    }
+
+    .hero .duo-klein .klein-tegel {
+        --d: 1.05s;
+    }
+
+    .hero .ck-2 .klein-tegel {
+        --d: 1.15s;
+    }
+
+    /* Home: the texts wait for the shapes and the photo. */
+    .hero--home .intro {
+        --d: .6s;
+    }
+
+    .hero--home .tekst {
+        --d: .7s;
+    }
+
+    .hero--home .hero-acties {
+        --d: .82s;
+    }
+
+    .hero--home .hs--groen {
+        --d: .15s;
+    }
+
+    .hero--home .hs--amber {
+        --d: .3s;
+    }
+
+    .hero--home .hero-foto {
+        --d: .35s;
+    }
+
+    .hero--home .hero-kaart {
+        --d: 1.05s;
+    }
+
+    /* ---- Along with the scroll: every other strip ---- */
+
+    .beweging .scrub {
+        overflow-x: clip;
+    }
+
+    .beweging .scrub :is([class^="an-"], [class*=" an-"]),
+    .beweging .scrub .an-tekst > :is(p, h3, .tabelwrap),
+    .beweging .scrub .an-tekst li,
+    .beweging .scrub .an-tekst tr,
+    .beweging .scrub .an-foto img,
+    .beweging .scrub .an-tekst > ul > li::before {
+        animation-duration: 1s;
+        animation-timing-function: cubic-bezier(.25, .6, .35, 1);
+        animation-fill-mode: both;
+        animation-play-state: paused;
+        animation-delay: calc(var(--t, 0s) * -1);
+    }
+
+    .beweging .scrub .an-lijn,
+    .beweging .scrub .an-tekst > ul > li::before {
+        animation-timing-function: linear;
+    }
+
+    /* The slash before a list item stands up first, then falls slanted. */
+    .beweging .scrub .an-tekst > ul > li::before {
+        transform-origin: center bottom;
+        animation-name: in-streepje;
+    }
+
+    /* ---- What moves, and how ---- */
+
+    .beweging .an-op {
+        animation-name: in-op;
+    }
+
+    .beweging :is(.an-rust, .an-tekst > p, .an-tekst > h3) {
+        animation-name: in-rust;
+    }
+
+    .beweging :is(.an-fade, .an-tekst > .tabelwrap) {
+        animation-name: in-fade;
+    }
+
+    .beweging .an-pop {
+        animation-name: in-pop;
+    }
+
+    .beweging .an-kop {
+        animation-name: in-kop;
+    }
+
+    .beweging .an-tegel {
+        animation-name: in-tegel;
+    }
+
+    .beweging .an-tekst li {
+        animation-name: in-item;
+    }
+
+    .beweging .an-tekst tr {
+        animation-name: in-rij;
+    }
+
+    .beweging .an-foto {
+        animation-name: in-foto;
+    }
+
+    .beweging .an-foto img {
+        animation-name: in-zoom;
+    }
+
+    .beweging .an-pil-op {
+        animation-name: in-pil-op;
+    }
+
+    .beweging .an-pil-neer {
+        animation-name: in-pil-neer;
+    }
+
+    .beweging .an-sfeer {
+        animation-name: in-sfeer;
+    }
+
+    .beweging .an-sfeer-l {
+        animation-name: in-sfeer-l;
+    }
+
+    .beweging .an-links {
+        animation-name: in-links;
+    }
+
+    .beweging .an-rechts {
+        animation-name: in-rechts;
+    }
+
+    .beweging .an-slash {
+        animation-name: in-slash;
+    }
+
+    .beweging .an-veeg {
+        animation-name: in-veeg;
+    }
+
+    .beweging .an-veeg-l {
+        animation-name: in-veeg-l;
+    }
+
+    .beweging .an-lijn {
+        animation-name: in-lijn;
+    }
+
+    .beweging .an-punt {
+        animation-name: in-punt;
+    }
+
+    .beweging .an-cijfer {
+        animation-name: in-cijfer;
+    }
+}
+
+@keyframes in-op {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+}
+
+@keyframes in-rust {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@keyframes in-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes in-pop {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.94);
+    }
+}
+
+/* A heading slides up out of the line under it. */
+@keyframes in-kop {
+    from {
+        transform: translateY(100%);
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        transform: none;
+        clip-path: inset(0 0 -20% 0);
+    }
+}
+
+@keyframes in-onderstreep {
+    from {
+        transform: skewX(-20deg) scaleX(0);
+    }
+}
+
+@keyframes in-tegel {
+    from {
+        opacity: 0;
+        transform: rotate(-16deg) scale(.5);
+    }
+}
+
+@keyframes in-item {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+@keyframes in-streepje {
+    0%,
+    25% {
+        transform: skewX(0deg) scaleY(0);
+    }
+
+    65% {
+        transform: skewX(0deg) scaleY(1);
+    }
+
+    100% {
+        transform: skewX(-20deg) scaleY(1);
+    }
+}
+
+@keyframes in-rij {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* A photo opens from the bottom up while it zooms out. */
+@keyframes in-foto {
+    from {
+        clip-path: inset(100% 0 0 0 round var(--made-radius-l));
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round var(--made-radius-l));
+    }
+}
+
+@keyframes in-zoom {
+    from {
+        transform: scale(1.14);
+    }
+}
+
+@keyframes in-pil-op {
+    from {
+        clip-path: inset(100% 0 0 0 round var(--made-radius-pil));
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round var(--made-radius-pil));
+    }
+}
+
+@keyframes in-pil-neer {
+    from {
+        clip-path: inset(0 0 100% 0 round var(--made-radius-pil));
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round var(--made-radius-pil));
+    }
+}
+
+@keyframes in-sfeer {
+    from {
+        opacity: 0;
+        transform: translateX(90px);
+    }
+}
+
+@keyframes in-sfeer-l {
+    from {
+        opacity: 0;
+        transform: translateX(-90px);
+    }
+}
+
+@keyframes in-links {
+    from {
+        opacity: 0;
+        transform: translateX(-48px);
+    }
+}
+
+@keyframes in-rechts {
+    from {
+        opacity: 0;
+        transform: translateX(48px);
+    }
+}
+
+@keyframes in-slash {
+    from {
+        opacity: 0;
+        transform: skewX(-20deg) scaleY(0);
+    }
+}
+
+/* A panel sweeps in from its open side: from the right, or with -l from the left. */
+@keyframes in-veeg {
+    from {
+        clip-path: inset(0 0 0 100% round var(--made-radius-l));
+        transform: translateX(40px);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round var(--made-radius-l));
+    }
+}
+
+@keyframes in-veeg-l {
+    from {
+        clip-path: inset(0 100% 0 0 round var(--made-radius-l));
+        transform: translateX(-40px);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round var(--made-radius-l));
+    }
+}
+
+@keyframes in-lijn {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes in-punt {
+    from {
+        transform: scale(.55);
+        background-color: var(--made-nachtgroen);
+    }
+}
+
+@keyframes in-cijfer {
+    from {
+        color: transparent;
+    }
+}

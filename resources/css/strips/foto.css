@@ -16,10 +16,6 @@
     grid-column: 1 / span 8;
 }
 
-.fo-beeld .foto {
-    aspect-ratio: 16 / 9;
-}
-
 .fo-tekst {
     grid-column: 10 / span 3;
     display: flex;

@@ -1,16 +1,18 @@
 /**
  * The footer comes in once, as it scrolls into view (voet.css). Without an
- * IntersectionObserver or with reduced motion it simply stands there: only
- * then would .voet-wacht hold it back.
+ * IntersectionObserver, with reduced motion or in the edit mode of the CMS
+ * (no .beweging on <html>) it simply stands there: only then would
+ * .voet-wacht hold it back.
  */
 
 /**
  * @param {HTMLElement} footer
  */
 export function startFooter(footer) {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const moves = document.documentElement.classList.contains('beweging')
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+    if (!('IntersectionObserver' in window) || !moves) {
         return;
     }
 

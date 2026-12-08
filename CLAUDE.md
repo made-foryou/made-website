@@ -8,7 +8,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 - Blade, gewone CSS en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
 - De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, dan `base.css`, dan de onderdelen in `components/` (knoppen, labels, logo), de layout in `layout/` (header, mobiel menu, footer) en per strook een bestand in `strips/`. Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`, en weer licht binnen `.op-licht` (het formulier op een donkere strook). Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
 - De fonts (Nunito voor koppen, Instrument Sans voor tekst) komen via `laravel-vite-plugin/fonts` en worden bij de build zelf gehost; de layout laadt ze met `@fonts`.
-- Mail via Postmark (`MAIL_MAILER=postmark`), media via de mediabibliotheek van het CMS (lokaal de `public`-disk, online DigitalOcean Spaces).
+- Mail via Postmark (`MAIL_MAILER=postmark`), media via de mediabibliotheek van het CMS (lokaal de `public`-disk, online DigitalOcean Spaces met de `s3`-disk; `AWS_ROOT` is de map in de bucket).
 
 ## Het CMS
 
@@ -18,10 +18,14 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - Velden die meer stroken delen komen uit `App\Cms\Fields\StripFields`: `achtergrond` (beige, lichtbeige of donkergroen), `codes` (het blokje MA, DE of MA/DE voor het label) en `label`.
   - De groepen in de catalogus van het CMS staan in `config/made-cms-package.php` (`strips.categories`).
   - De view zet de strook in `<x-site.strip>`; dat geeft de achtergrond, `data-cms-strip` en de `.wrap`. Kleine bouwstenen staan in `resources/views/components/site` (`photo`, `rich-text`, `strip-label`, `actions`, `breadcrumb`).
+  - Een foto staat in `<x-site.photo>` met de vorm van zijn kader (`:ratio="4 / 5"`) en de breedte van het kader in `sizes`. De component (`App\View\Components\Site\Photo`) geeft het kader die vorm en vergroot `sizes` voor een foto die breder is dan het kader (`object-fit: cover` tekent hem breder), zodat de browser een groot genoeg bestand kiest. Zet de vorm van een kader dus niet in de CSS.
   - De header ligt over de eerste strook heen: `--kop-hoogte` (in `layout/kop.css`) geeft de eerste strook van `main` haar ruimte bovenin.
   - Een pagina onder een andere pagina krijgt in de hero een kruimelpad terug naar die pagina (`BuildBreadcrumb`).
   - De contactstrook haalt de mensen en mailadressen uit `config/site.php` (`ListContactPeople` in `app/Contact`). Het formulier verstuurt nog niets.
 - De inhoud moet zichtbaar zijn zonder JavaScript en in de bewerkmodus van het CMS (`?made-cms=edit`): een animatie mag een strook nooit verborgen laten.
+  - De in-animaties staan in `components/beweging.css`. Een view markeert wat beweegt met een klasse `an-…` (`an-op`, `an-rust`, `an-fade`, `an-kop`, …); lopende tekst met `an-tekst` beweegt per alinea, lijstitem en tabelrij.
+  - De hero bovenaan speelt bij het openen, met een vertraging per onderdeel (`--d`). Elke andere strook beweegt mee met het scrollen (`resources/js/modules/strips.js` zet `.scrub` en per onderdeel `--t`); `data-fase` en `data-tijdlijn` laten onderdelen op een breed scherm na elkaar komen.
+  - Alles beweegt alleen met `.beweging` op `<html>`, die de layout weglaat in de bewerkmodus (niet in de voorvertoning), en zonder "minder beweging".
 - De navigatie komt uit de menu's van het CMS (`BuildNavigation` in `app/Navigation`, gebruikt door de layout-component `App\View\Components\Layouts\Site`):
   - Het hoofdmenu volgt de paginaboom. Een pagina met pagina's eronder krijgt een submenu met zichzelf bovenaan.
   - De pagina op `site.services_path` (`/diensten`) opent het megamenu: een kolom per dienstengroep (`marketing`, `development`, `samen`). Elke groep is een eigen CMS-menu.
@@ -40,7 +44,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - `SiteContentSeeder` zet er de stroken op, met de teksten en foto's van het ontwerp. De stroken van een pagina staan in `database/seeders/content`, in een bestand op het adres van de pagina (`home.php` voor `/`). Alleen een pagina zonder stroken wordt gevuld, dus het werk van een redacteur blijft staan.
   - De foto's staan in `database/seeders/photos`; hun alt-tekst en brandpunt staan in `SiteContent`. Een foto gaat de mediabibliotheek in als een pagina erom vraagt, tenzij hij er onder zijn naam al in staat.
 - Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
-- Lokaal draait de site in Herd op https://made-website.test (SQLite). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
+- Lokaal draait de site in Herd op https://made-website.test (MySQL, database `made_website`). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
 
 <laravel-boost-guidelines>
 === foundation rules ===

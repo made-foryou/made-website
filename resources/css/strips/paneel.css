@@ -21,10 +21,6 @@
     grid-column: 1 / span 8;
 }
 
-.pn-foto .foto {
-    aspect-ratio: 16 / 10;
-}
-
 .paneel {
     position: relative;
     z-index: 2;

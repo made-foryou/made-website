@@ -13,14 +13,14 @@
     <x-site.strip :strip="$strip" @class(['os', 'os--home', 'is-foto-links' => $photoLeft])>
         @if ($codes)
             <x-slot:behind>
-                <span class="letters" aria-hidden="true">{{ str_replace('/', '', $codes) }}</span>
+                <span @class(['letters', 'an-sfeer' => $photoLeft, 'an-sfeer-l' => ! $photoLeft]) aria-hidden="true">{{ str_replace('/', '', $codes) }}</span>
             </x-slot:behind>
         @endif
 
         <div @class(['g', 'os-home-g', 'is-foto-links' => $photoLeft])>
             <div class="os-home-kop">
                 @if (filled($strip->nummer) || filled($strip->label))
-                    <p class="label">
+                    <p class="label an-op">
                         @if (filled($strip->nummer))
                             <span class="label-pil" data-cms-field="nummer">{{ $strip->nummer }}</span>
                         @endif
@@ -29,14 +29,14 @@
                         @endif
                     </p>
                 @endif
-                <x-made-cms::heading :heading="$strip->kop" field="kop" class="k1 os-home-titel" emphasis />
+                <x-made-cms::heading :heading="$strip->kop" field="kop" class="k1 os-home-titel an-op" emphasis />
 
                 @if ($strip->foto)
                     <div class="os-home-beeld">
-                        <span class="hs" aria-hidden="true"></span>
-                        <x-site.photo :image="$strip->foto" field="foto" sizes="(max-width: 760px) 100vw, 460px" />
+                        <span @class(['hs', 'an-pil-op' => $photoLeft, 'an-pil-neer' => ! $photoLeft]) aria-hidden="true"></span>
+                        <x-site.photo :image="$strip->foto" field="foto" class="an-fade" :ratio="4 / 3" sizes="(max-width: 760px) 100vw, 460px" />
                         @if ($codes)
-                            <span class="tegel" aria-hidden="true">{{ $codes }}</span>
+                            <span class="tegel an-pop" aria-hidden="true">{{ $codes }}</span>
                         @endif
                     </div>
                 @endif
@@ -44,7 +44,7 @@
 
             <div class="os-home-lijst" data-cms-items="rijen">
                 @foreach ($strip->rijen as $row)
-                    <article class="rij rij--groot">
+                    <article class="rij rij--groot an-op">
                         <span class="vslash" aria-hidden="true"></span>
                         <div class="rij-inhoud">
                             <x-made-cms::heading :heading="$row['titel']" field="titel" class="k2" emphasis />
@@ -62,7 +62,7 @@
     </x-site.strip>
 @else
     <x-site.strip :strip="$strip" class="os">
-        <div class="os-kop">
+        <div class="os-kop an-rust">
             <x-site.strip-label :codes="$strip->codes" :text="$strip->label" />
             <x-made-cms::heading :heading="$strip->kop" field="kop" class="k1" emphasis />
         </div>
@@ -70,7 +70,7 @@
         <div @class(['g', 'os-g', 'is-foto-links' => $photoLeft, 'os-g--zonder-foto' => ! $strip->foto])>
             <div class="os-lijst" data-cms-items="rijen">
                 @foreach ($strip->rijen as $row)
-                    <article class="dienst">
+                    <article class="dienst an-rust">
                         <x-made-cms::heading :heading="$row['titel']" field="titel" class="k3" emphasis />
                         @if (filled($row['tekst']))
                             <p class="klein" data-cms-field="tekst">{!! nl2br(e($row['tekst'])) !!}</p>
@@ -84,7 +84,7 @@
 
             @if ($strip->foto)
                 <div class="os-foto">
-                    <x-site.photo :image="$strip->foto" field="foto" sizes="(max-width: 760px) 100vw, 460px" />
+                    <x-site.photo :image="$strip->foto" field="foto" class="an-fade" :ratio="4 / 5" sizes="(max-width: 760px) 100vw, 460px" />
                 </div>
             @endif
         </div>

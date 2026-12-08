@@ -90,10 +90,6 @@
     position: relative;
 }
 
-.enkel .foto {
-    aspect-ratio: 4 / 5;
-}
-
 .enkel-tegel {
     position: absolute;
     left: -14px;
@@ -127,7 +123,6 @@
     top: 0;
     right: 0;
     width: 82%;
-    aspect-ratio: 4 / 5;
 }
 
 .duo-klein {
@@ -161,7 +156,6 @@
     top: 44px;
     right: 0;
     width: 78%;
-    aspect-ratio: 4 / 5;
 }
 
 .duo-klein,
@@ -177,10 +171,6 @@
     border: 6px solid var(--made-oppervlak);
     border-radius: 30px;
     background: var(--made-oppervlak);
-}
-
-.collage-foto {
-    aspect-ratio: 1;
 }
 
 .ck-1 {
@@ -253,7 +243,6 @@
 
 .hero-beeld .foto {
     z-index: 1;
-    aspect-ratio: 4 / 5;
 }
 
 /* Slanted shapes along the line of the logo. */

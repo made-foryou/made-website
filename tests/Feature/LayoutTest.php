@@ -1,6 +1,8 @@
 <?php
 
 use Dom\Element;
+use Made\CmsPackage\Access\Models\Editor;
+use Made\CmsPackage\Content\Models\Page;
 
 beforeEach(function () {
     $this->withoutVite();
@@ -69,4 +71,15 @@ test('a keyboard can skip the menus to the content', function () {
 
     expect($page->querySelector('body a')?->getAttribute('href'))->toBe('#inhoud')
         ->and($page->querySelector('main')?->getAttribute('id'))->toBe('inhoud');
+});
+
+test('the page comes in with motion for a visitor and in the preview, but stands still in the edit mode of the CMS', function () {
+    Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
+    $editor = Editor::factory()->create();
+
+    $moves = fn (string $html): bool => in_array('beweging', explode(' ', htmlOf($html)->documentElement->getAttribute('class') ?? ''), true);
+
+    expect($moves($this->get('/over-ons')->getContent()))->toBeTrue()
+        ->and($moves($this->actingAs($editor, 'made-cms')->get('/over-ons?made-cms=preview')->assertOk()->getContent()))->toBeTrue()
+        ->and($moves($this->actingAs($editor, 'made-cms')->get('/over-ons?made-cms=edit')->assertOk()->getContent()))->toBeFalse();
 });
