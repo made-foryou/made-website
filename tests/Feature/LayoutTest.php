@@ -118,3 +118,21 @@ test('the cookie notice and the footer lead to the privacy statement', function 
     expect($page->querySelector('[data-cookies] a')?->getAttribute('href'))->toBe(url('/privacyverklaring'))
         ->and(textsOf($page, '.voet-onder a'))->toBe(['Privacyverklaring']);
 });
+
+test('a browser tab and a home screen show the brand mark as the icon of the site', function () {
+    Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
+
+    $icons = array_map(
+        fn (Element $link): array => [$link->getAttribute('rel'), $link->getAttribute('href')],
+        iterator_to_array(htmlOf($this->get('/over-ons')->assertOk()->getContent())->querySelectorAll('head link[rel~="icon"], head link[rel="apple-touch-icon"]')),
+    );
+
+    expect($icons)->toBe([
+        ['icon', asset('favicon.ico')],
+        ['icon', asset('favicon.svg')],
+        ['apple-touch-icon', asset('apple-touch-icon.png')],
+    ])
+        ->and(public_path('favicon.ico'))->toBeFile()
+        ->and(public_path('favicon.svg'))->toBeFile()
+        ->and(public_path('apple-touch-icon.png'))->toBeFile();
+});
