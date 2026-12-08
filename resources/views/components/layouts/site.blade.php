@@ -10,6 +10,11 @@
             <title>{{ $title }}</title>
         @endif
 
+        {{-- The brand mark: the .ico for a browser without SVG, and full bleed for a home screen, which rounds it itself. --}}
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
         {{-- The scripts only add to what works without them: the menu button of a phone shows only with them. --}}
         <script>document.documentElement.classList.add('js');</script>
 
