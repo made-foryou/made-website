@@ -1,6 +1,8 @@
 /*
  * Who to reach and the contact form. The form is a white card with the
- * recipients as choices on top; it stays light on a dark strip.
+ * recipients as choices on top; it stays light on a dark strip. A refused
+ * form marks its fields as the field of the design system does (Formulierveld:
+ * a red border and a red line under it); a sent one says who has the message.
  */
 
 .contact {
@@ -63,6 +65,52 @@
     border: 1px solid var(--made-rand);
     border-radius: var(--made-radius-l);
     background: var(--made-oppervlak-verhoogd);
+    /* The form comes back at #contact-…, under the header. */
+    scroll-margin-top: calc(var(--kop-hoogte) + 24px);
+}
+
+/* Off the screen, not display: none, which some bots skip. */
+.contactform-bot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contactform-melding {
+    margin: 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--made-fout);
+    border-radius: var(--made-radius-s);
+    background: var(--made-oppervlak);
+    color: var(--made-inhoud);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.contactform--verstuurd {
+    gap: 10px;
+}
+
+.contactform-vink {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--made-succes);
+    color: var(--made-wit);
+}
+
+.contactform--verstuurd .k3 {
+    margin: 0;
+}
+
+.contactform--verstuurd .klein {
+    margin: 0;
+    max-width: 44ch;
 }
 
 .keuzes {
@@ -161,6 +209,18 @@
     border-color: var(--made-accent);
     outline: 2px solid var(--made-focus);
     outline-offset: 2px;
+}
+
+.veld--fout :is(input, textarea) {
+    padding: 11.5px 13.5px;
+    border: 2px solid var(--made-fout);
+}
+
+.veld-fout {
+    margin: 0;
+    color: var(--made-fout);
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .contactform-voet {
