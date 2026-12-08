@@ -15,6 +15,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
+        @if ($tagManager)
+            <x-site.cookie-notice :container="$tagManager" />
+        @endif
+
         <div class="pg">
             <a class="naar-inhoud kn kn--primair" href="#inhoud">{{ __('site.skip_to_content') }}</a>
 
@@ -24,7 +28,8 @@
                 {{ $slot }}
             </main>
 
-            <x-site.footer :navigation="$navigation" />
+            <x-site.footer :navigation="$navigation" :cookies="$tagManager !== null" />
         </div>
+
     </body>
 </html>

@@ -14,6 +14,11 @@ return [
     |
     */
 
+    // The container of Google Tag Manager that loads Google Analytics, once a visitor agrees (resources/js/modules/cookies.js).
+    'google_tag_manager' => [
+        'id' => env('GOOGLE_TAG_MANAGER_ID'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

@@ -224,6 +224,32 @@
     color: var(--made-wad);
 }
 
+/* Cookie-instellingen: a button in the line of the details, to choose again about Google Analytics. */
+.voet-cookies[hidden] {
+    display: none;
+}
+
+.voet-knop {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.voet-knop:hover {
+    color: var(--made-krijt);
+}
+
+.voet-knop:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--made-amber);
+    outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .voet-links a,
     .voet-links a::before {

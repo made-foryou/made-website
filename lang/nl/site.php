@@ -64,6 +64,15 @@ return [
 
     'read_more_about' => 'Lees meer over :name',
 
+    'cookies' => [
+        'label' => 'Cookies',
+        'heading' => 'Mag Google Analytics meekijken?',
+        'text' => 'We willen graag zien hoe bezoekers onze site gebruiken. Daarvoor zetten we Google Analytics in, dat cookies plaatst en gegevens met Google deelt. Dat doen we alleen als jij akkoord gaat. Je keuze pas je onderaan elke pagina aan.',
+        'accept' => 'Akkoord',
+        'refuse' => 'Weigeren',
+        'settings' => 'Cookie-instellingen',
+    ],
+
     'footer' => [
         'general' => 'Algemeen',
         'address' => 'Adres',

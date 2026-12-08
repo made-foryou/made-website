@@ -7,6 +7,7 @@ namespace App\View\Components\Layouts;
 use App\Navigation\Actions\BuildNavigation;
 use App\Navigation\Data\Navigation;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Request;
 use Illuminate\View\Component;
 use Made\CmsPackage\Content\Data\EditMode;
@@ -27,10 +28,26 @@ final class Site extends Component
      */
     public readonly bool $moves;
 
+    /**
+     * The container of Google Tag Manager the cookie notice asks consent for, null without one. Not for a signed-in
+     * editor, whose visits are no visits of the site.
+     */
+    public readonly ?string $tagManager;
+
     public function __construct(public readonly ?Page $page = null)
     {
         $this->navigation = BuildNavigation::make()->handle($page?->route?->path);
         $this->moves = ! (app(EditMode::class)->active && Request::query(ResolvePage::QUERY) === ResolvePage::EDIT);
+        $this->tagManager = $this->tagManager();
+    }
+
+    private function tagManager(): ?string
+    {
+        $container = config('services.google_tag_manager.id');
+        $guard = config('made-cms-package.auth.guard');
+        $isEditor = is_string($guard) && Auth::guard($guard)->check();
+
+        return is_string($container) && $container !== '' && ! $isEditor ? $container : null;
     }
 
     public function render(): View
