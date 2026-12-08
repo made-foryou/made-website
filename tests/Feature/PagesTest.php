@@ -19,11 +19,12 @@ test('the pages of the cms are the last route, so they never catch a route of th
 test('a published page of the cms is served in the layout of the site', function () {
     Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
 
-    $this->get('/over-ons')
+    $response = $this->get('/over-ons')
         ->assertOk()
-        ->assertSee('<html lang="nl">', false)
         ->assertSee('<title>Over ons · MADE</title>', false)
         ->assertSee('<main', false);
+
+    expect(htmlOf($response->getContent())->documentElement->getAttribute('lang'))->toBe('nl');
 });
 
 test('the home page is a page of the cms as well', function () {

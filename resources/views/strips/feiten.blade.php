@@ -2,7 +2,7 @@
 <x-site.strip :strip="$strip" class="feiten-strook">
     <div class="feiten" data-cms-items="feiten">
         @foreach ($strip->feiten as $fact)
-            <div class="feit">
+            <div class="feit an-rust">
                 <p class="lbl" data-cms-field="label">{{ $fact['label'] }}</p>
                 <p class="kt" data-cms-field="tekst">{{ $fact['tekst'] }}</p>
             </div>

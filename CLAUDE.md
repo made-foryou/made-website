@@ -22,6 +22,9 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - Een pagina onder een andere pagina krijgt in de hero een kruimelpad terug naar die pagina (`BuildBreadcrumb`).
   - De contactstrook haalt de mensen en mailadressen uit `config/site.php` (`ListContactPeople` in `app/Contact`). Het formulier verstuurt nog niets.
 - De inhoud moet zichtbaar zijn zonder JavaScript en in de bewerkmodus van het CMS (`?made-cms=edit`): een animatie mag een strook nooit verborgen laten.
+  - De in-animaties staan in `components/beweging.css`. Een view markeert wat beweegt met een klasse `an-…` (`an-op`, `an-rust`, `an-fade`, `an-kop`, …); lopende tekst met `an-tekst` beweegt per alinea, lijstitem en tabelrij.
+  - De hero bovenaan speelt bij het openen, met een vertraging per onderdeel (`--d`). Elke andere strook beweegt mee met het scrollen (`resources/js/modules/strips.js` zet `.scrub` en per onderdeel `--t`); `data-fase` en `data-tijdlijn` laten onderdelen op een breed scherm na elkaar komen.
+  - Alles beweegt alleen met `.beweging` op `<html>`, die de layout weglaat in de bewerkmodus (niet in de voorvertoning), en zonder "minder beweging".
 - De navigatie komt uit de menu's van het CMS (`BuildNavigation` in `app/Navigation`, gebruikt door de layout-component `App\View\Components\Layouts\Site`):
   - Het hoofdmenu volgt de paginaboom. Een pagina met pagina's eronder krijgt een submenu met zichzelf bovenaan.
   - De pagina op `site.services_path` (`/diensten`) opent het megamenu: een kolom per dienstengroep (`marketing`, `development`, `samen`). Elke groep is een eigen CMS-menu.

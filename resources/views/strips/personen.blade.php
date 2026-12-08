@@ -5,7 +5,7 @@
 --}}
 <x-site.strip :strip="$strip" class="personen">
     @if (filled($strip->label) || filled($strip->kop))
-        <div class="personen-kop">
+        <div class="personen-kop an-rust">
             <x-site.strip-label :text="$strip->label" />
             <x-made-cms::heading :heading="$strip->kop" field="kop" class="k1" emphasis />
         </div>
@@ -13,7 +13,7 @@
 
     <div class="g personen-g" data-cms-items="personen">
         @foreach ($strip->personen as $person)
-            <div class="personen-plek">
+            <div class="personen-plek an-op">
                 <x-made-cms::link :link="$person['link']" field="link" class="persoonkaart">
                     <span class="persoonkaart-foto">
                         @if ($person['foto'])

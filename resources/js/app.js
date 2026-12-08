@@ -3,6 +3,8 @@
 
 import { startFooter } from './modules/footer.js';
 import { startHeader } from './modules/header.js';
+import { startStrips } from './modules/strips.js';
 
 document.querySelectorAll('[data-header]').forEach(startHeader);
 document.querySelectorAll('[data-footer]').forEach(startFooter);
+document.querySelectorAll('main').forEach(startStrips);
