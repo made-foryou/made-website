@@ -40,6 +40,11 @@ final class Personen extends StripType
         return 'Diensten, mensen en contact';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/personen.webp';
+    }
+
     public function fields(): array
     {
         return [

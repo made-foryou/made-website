@@ -45,6 +45,11 @@ final class Opsomming extends StripType
         return 'Lijsten en stappen';
     }
 
+    public function preview(): string
+    {
+        return 'cms/strips/opsomming.webp';
+    }
+
     public function fields(): array
     {
         return [
