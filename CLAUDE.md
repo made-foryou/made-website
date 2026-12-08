@@ -6,7 +6,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 - Laravel 13 op PHP 8.4+, beheerbaar met `made-foryou/made-cms-package` (privérepo, via de `vcs`-repository in `composer.json`).
 - Blade, gewone CSS en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
-- De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, dan `base.css`, dan de onderdelen in `components/` (knoppen, labels, logo) en de layout in `layout/` (header, mobiel menu, footer). Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`. Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
+- De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, dan `base.css`, dan de onderdelen in `components/` (knoppen, labels, logo), de layout in `layout/` (header, mobiel menu, footer) en per strook een bestand in `strips/`. Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`, en weer licht binnen `.op-licht` (het formulier op een donkere strook). Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
 - De fonts (Nunito voor koppen, Instrument Sans voor tekst) komen via `laravel-vite-plugin/fonts` en worden bij de build zelf gehost; de layout laadt ze met `@fonts`.
 - Mail via Postmark (`MAIL_MAILER=postmark`), media via de mediabibliotheek van het CMS (lokaal de `public`-disk, online DigitalOcean Spaces).
 
@@ -14,6 +14,13 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 - Elke pagina komt uit het CMS: `Route::madeCms()` is de laatste route in `routes/web.php`, ook voor `/`. Een vaste route moet erboven staan. Daarom staat `serve` van de `local`-disk uit: die route kwam erna en werd nooit bereikt.
 - Een strook is een striptype in `app/Cms/Strips` met een view in `resources/views/strips/{key}.blade.php`; paginatypes staan in `app/Cms/PageTypes`. Gebruik de skills `made-cms-package-development` en `made-cms-package-site-conversion`.
+- De stroken volgen de artboards Elementen / … -stroken van het canvas: `hero`, `feiten`, `tekst`, `foto`, `paneel`, `opsomming`, `stappen`, `vragen`, `personen`, `alle-diensten` en `contact`. Een verschil in uiterlijk is een `Choice` (`opzet`, `fotokant`, `paneel`), geen nieuw type. Voeg geen type toe en verander geen `key()` zonder overleg: de key staat bij elke strook in de database.
+  - Velden die meer stroken delen komen uit `App\Cms\Fields\StripFields`: `achtergrond` (beige, lichtbeige of donkergroen), `codes` (het blokje MA, DE of MA/DE voor het label) en `label`.
+  - De groepen in de catalogus van het CMS staan in `config/made-cms-package.php` (`strips.categories`).
+  - De view zet de strook in `<x-site.strip>`; dat geeft de achtergrond, `data-cms-strip` en de `.wrap`. Kleine bouwstenen staan in `resources/views/components/site` (`photo`, `rich-text`, `strip-label`, `actions`, `breadcrumb`).
+  - De header ligt over de eerste strook heen: `--kop-hoogte` (in `layout/kop.css`) geeft de eerste strook van `main` haar ruimte bovenin.
+  - Een pagina onder een andere pagina krijgt in de hero een kruimelpad terug naar die pagina (`BuildBreadcrumb`).
+  - De contactstrook haalt de mensen en mailadressen uit `config/site.php` (`ListContactPeople` in `app/Contact`). Het formulier verstuurt nog niets.
 - De inhoud moet zichtbaar zijn zonder JavaScript en in de bewerkmodus van het CMS (`?made-cms=edit`): een animatie mag een strook nooit verborgen laten.
 - De navigatie komt uit de menu's van het CMS (`BuildNavigation` in `app/Navigation`, gebruikt door de layout-component `App\View\Components\Layouts\Site`):
   - Het hoofdmenu volgt de paginaboom. Een pagina met pagina's eronder krijgt een submenu met zichzelf bovenaan.
@@ -28,7 +35,11 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 - `composer test`, `composer analyse` (PHPStan op max over `app`, `bootstrap`, `database/factories`, `database/seeders` en `routes`), `composer lint`.
 - `npm run dev` / `npm run build`.
-- `php artisan db:seed` (`SiteSeeder`) zet de pagina's van het ontwerp gepubliceerd in de database, in de menu's van het ontwerp en met hun titel en omschrijving in Google. Stroken staan er nog niet in. Een pagina die al op haar adres staat, blijft zoals ze is, dus de seeder kan opnieuw draaien. Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
+- `php artisan db:seed` vult de site met het ontwerp, en kan opnieuw draaien:
+  - `SiteSeeder` zet de pagina's gepubliceerd in de database, in de menu's van het ontwerp en met hun titel en omschrijving in Google. Een pagina die al op haar adres staat, blijft zoals ze is.
+  - `SiteContentSeeder` zet er de stroken op, met de teksten en foto's van het ontwerp. De stroken van een pagina staan in `database/seeders/content`, in een bestand op het adres van de pagina (`home.php` voor `/`). Alleen een pagina zonder stroken wordt gevuld, dus het werk van een redacteur blijft staan.
+  - De foto's staan in `database/seeders/photos`; hun alt-tekst en brandpunt staan in `SiteContent`. Een foto gaat de mediabibliotheek in als een pagina erom vraagt, tenzij hij er onder zijn naam al in staat.
+- Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
 - Lokaal draait de site in Herd op https://made-website.test (SQLite). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
 
 <laravel-boost-guidelines>
