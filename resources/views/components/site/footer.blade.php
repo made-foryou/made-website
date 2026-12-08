@@ -1,4 +1,4 @@
-@props(['navigation'])
+@props(['navigation', 'cookies' => false])
 
 {{--
     The footer of every page: the word mark and an invitation to get in touch, a column per group of services and per
@@ -91,6 +91,13 @@
                 <span class="voet-deel">{{ __('site.footer.kvk', ['number' => config('site.kvk')]) }}</span>
                 <span class="voet-punt" aria-hidden="true">·</span>
                 <span class="voet-deel">{{ __('site.footer.btw', ['number' => config('site.btw')]) }}</span>
+                @if ($cookies)
+                    {{-- Shown by resources/js/modules/cookies.js: without scripts there is nothing to choose. --}}
+                    <span class="voet-cookies" data-cookies-open hidden>
+                        <span class="voet-punt" aria-hidden="true">·</span>
+                        <button type="button" class="voet-deel voet-knop">{{ __('site.cookies.settings') }}</button>
+                    </span>
+                @endif
             </p>
             <p class="voet-slogan"><x-site.slashed :text="__('site.footer.slogan')" /></p>
         </div>

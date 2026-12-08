@@ -83,3 +83,28 @@ test('the page comes in with motion for a visitor and in the preview, but stands
         ->and($moves($this->actingAs($editor, 'made-cms')->get('/over-ons?made-cms=preview')->assertOk()->getContent()))->toBeTrue()
         ->and($moves($this->actingAs($editor, 'made-cms')->get('/over-ons?made-cms=edit')->assertOk()->getContent()))->toBeFalse();
 });
+
+test('the page asks a visitor for consent before Google Tag Manager loads, and the footer lets them choose again', function () {
+    config(['services.google_tag_manager.id' => 'GTM-TEST123']);
+    Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
+
+    $html = $this->get('/over-ons')->assertOk()->getContent();
+    $page = htmlOf($html);
+
+    expect($page->querySelector('[data-cookies]')?->getAttribute('data-cookies'))->toBe('GTM-TEST123')
+        ->and($page->querySelector('.voet [data-cookies-open]'))->not->toBeNull()
+        ->and($html)->not->toContain('googletagmanager.com');
+});
+
+test('the page asks nothing without a container of Google Tag Manager, nor of a signed-in editor', function () {
+    Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
+
+    config(['services.google_tag_manager.id' => null]);
+    $withoutContainer = htmlOf($this->get('/over-ons')->assertOk()->getContent());
+
+    config(['services.google_tag_manager.id' => 'GTM-TEST123']);
+    $forEditor = htmlOf($this->actingAs(Editor::factory()->create(), 'made-cms')->get('/over-ons')->assertOk()->getContent());
+
+    expect($withoutContainer->querySelector('[data-cookies], [data-cookies-open]'))->toBeNull()
+        ->and($forEditor->querySelector('[data-cookies], [data-cookies-open]'))->toBeNull();
+});

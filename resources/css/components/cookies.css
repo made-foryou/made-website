@@ -1,0 +1,53 @@
+/*
+ * The cookie notice: a card at the bottom of the window that asks once
+ * whether Google Tag Manager may load (resources/js/modules/cookies.js).
+ * Without scripts it stays hidden and nothing loads. It lies under the
+ * header, so an open menu covers it.
+ */
+
+.cookies {
+    position: fixed;
+    z-index: 20;
+    left: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 48px));
+    padding: 22px 24px 24px;
+    border: 1px solid var(--made-rand);
+    border-radius: var(--made-radius-l);
+    background: var(--made-oppervlak-verhoogd);
+    color: var(--made-inhoud);
+    box-shadow: 0 18px 48px rgb(14 43 38 / .18);
+}
+
+.cookies[hidden] {
+    display: none;
+}
+
+.cookies .k3,
+.cookies .klein {
+    margin: 0;
+}
+
+.cookies-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+    .cookies {
+        left: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+        padding: 18px 18px 20px;
+    }
+
+    .cookies-knoppen .kn {
+        flex: 1;
+    }
+}
