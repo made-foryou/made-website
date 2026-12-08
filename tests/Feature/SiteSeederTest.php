@@ -53,9 +53,10 @@ test('the seeder publishes the pages of the design at nested addresses', functio
         '/over-ons',
         '/over-ons/menno',
         '/over-ons/muriel',
+        '/privacyverklaring',
         '/website-laten-maken-dordrecht',
         '/website-laten-maken-hoeksche-waard',
-    ])->and(Page::query()->published()->count())->toBe(18);
+    ])->and(Page::query()->published()->count())->toBe(19);
 });
 
 test('the seeder puts the pages in the menus of the design', function () {
@@ -99,6 +100,6 @@ test('running the seeder again keeps one copy of every page and menu', function 
 
     $this->seed(SiteSeeder::class);
 
-    expect(Page::query()->count())->toBe(18)
+    expect(Page::query()->count())->toBe(19)
         ->and(menuTitles(BuildNavigation::run()))->toBe($menus);
 });

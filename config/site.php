@@ -37,6 +37,9 @@ return [
 
     'contact_path' => '/contact',
 
+    // The privacy statement, which the cookie notice and the bottom line of the footer link to.
+    'privacy_path' => '/privacyverklaring',
+
     'email' => 'info@made-foryou.nl',
 
     'address' => ['van der Merckstraat 5', "3295 XW, 's Gravendeel"],

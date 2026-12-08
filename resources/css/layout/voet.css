@@ -224,12 +224,12 @@
     color: var(--made-wad);
 }
 
-/* Cookie-instellingen: a button in the line of the details, to choose again about Google Analytics. */
+/* The privacy statement and Cookie-instellingen (a button, to choose again about Google Analytics) in the line of the details. */
 .voet-cookies[hidden] {
     display: none;
 }
 
-.voet-knop {
+.voet-link {
     padding: 0;
     border: 0;
     background: none;
@@ -240,11 +240,11 @@
     cursor: pointer;
 }
 
-.voet-knop:hover {
+.voet-link:hover {
     color: var(--made-krijt);
 }
 
-.voet-knop:focus-visible {
+.voet-link:focus-visible {
     border-radius: 2px;
     outline: 2px solid var(--made-amber);
     outline-offset: 3px;

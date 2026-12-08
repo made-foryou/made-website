@@ -108,3 +108,13 @@ test('the page asks nothing without a container of Google Tag Manager, nor of a 
     expect($withoutContainer->querySelector('[data-cookies], [data-cookies-open]'))->toBeNull()
         ->and($forEditor->querySelector('[data-cookies], [data-cookies-open]'))->toBeNull();
 });
+
+test('the cookie notice and the footer lead to the privacy statement', function () {
+    config(['services.google_tag_manager.id' => 'GTM-TEST123']);
+    Page::factory()->published()->at('/over-ons')->create(['title' => 'Over ons']);
+
+    $page = htmlOf($this->get('/over-ons')->assertOk()->getContent());
+
+    expect($page->querySelector('[data-cookies] a')?->getAttribute('href'))->toBe(url('/privacyverklaring'))
+        ->and(textsOf($page, '.voet-onder a'))->toBe(['Privacyverklaring']);
+});
