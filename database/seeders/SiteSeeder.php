@@ -75,11 +75,6 @@ final class SiteSeeder extends Seeder
         // Contact is the button at the end of the main menu, not an item of it.
         $this->page('Contact', menus: ['paginas'], inMenu: false);
 
-        // The cookie notice and the bottom line of the footer link to the privacy statement, no menu does.
-        $this->page('Privacyverklaring', inMenu: false,
-            metaTitle: 'Privacyverklaring | MADE',
-            metaDescription: 'Welke gegevens MADE van je gebruikt als je de website bezoekt of contact opneemt, waarom, hoe lang we ze bewaren en wat je rechten zijn.');
-
         $this->page('Dordrecht', slug: 'website-laten-maken-dordrecht', menus: ['werkgebied'], inMenu: false,
             metaTitle: 'Website laten maken Dordrecht | Bouw, SEO en teksten | MADE',
             metaDescription: "Website laten maken in Dordrecht? Menno bouwt hem op maat, Muriël zorgt voor de teksten en de vindbaarheid. Vanuit 's-Gravendeel, net over de Kiltunnel.");

@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Cms\Actions\FillPage;
 use Closure;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
-use Made\CmsPackage\Content\Actions\AddStrip;
 use Made\CmsPackage\Content\Actions\FindPage;
-use Made\CmsPackage\Content\Actions\PublishPage;
-use Made\CmsPackage\Content\Actions\UpdateStrip;
 use Made\CmsPackage\Content\Data\PagePath;
-use Made\CmsPackage\Content\Models\Page;
 
 /**
  * The strips of the design on the pages of SiteSeeder, with the copy and the photos of the design (canvas "MADE
@@ -41,20 +38,7 @@ final class SiteContentSeeder extends Seeder
             /** @var Closure(SiteContent): list<array{0: string, 1: array<string, mixed>}> $content */
             $content = require $file->getPathname();
 
-            $this->fill($page, $content($site));
+            FillPage::make()->handle($page, $content($site));
         }
-    }
-
-    /**
-     * @param  list<array{0: string, 1: array<string, mixed>}>  $strips
-     */
-    private function fill(Page $page, array $strips): void
-    {
-        foreach ($strips as $position => [$type, $values]) {
-            $strip = AddStrip::make()->handle($page, $type, $position);
-            UpdateStrip::make()->handle($page, $strip->id, $values, chooseLevels: true);
-        }
-
-        PublishPage::run($page->refresh());
     }
 }
