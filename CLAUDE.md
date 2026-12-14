@@ -4,7 +4,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 
 ## Stack
 
-- Laravel 13 op PHP 8.4+, beheerbaar met `made-foryou/made-cms-package` (privérepo, via de `vcs`-repository in `composer.json`).
+- Laravel 13 op PHP 8.5+ (dat vraagt het CMS vanaf 0.6), beheerbaar met `made-foryou/made-cms-package` (privérepo, via de `vcs`-repository in `composer.json`).
 - Blade, gewone CSS en losse JavaScript-modules in `resources/js/modules`, gebundeld met Vite. Geen Tailwind, Inertia, Livewire of Alpine.
 - De CSS: `resources/css/app.css` importeert eerst `tokens.css`, met de designtokens als custom properties uit `ds/made/tokens.json` van het canvas, dan `base.css`, dan de onderdelen in `components/` (knoppen, labels, logo), de layout in `layout/` (header, mobiel menu, footer) en per strook een bestand in `strips/`. Een thema is een klasse: licht op de pagina, donker binnen `.op-donker`, en weer licht binnen `.op-licht` (het formulier op een donkere strook). Gebruik de semantische tokens (`--made-inhoud`, `--made-link`, …) waar het designsysteem er een heeft. Klassennamen volgen het canvas (`k2`, `lbl`, `wrap`, `g`, `kn--primair`), zodat je een strook naast zijn artboard kunt leggen. Het breekpunt is 760px.
 - De fonts (Nunito voor koppen, Instrument Sans voor tekst) komen via `laravel-vite-plugin/fonts` en worden bij de build zelf gehost; de layout laadt ze met `@fonts`.
@@ -51,6 +51,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - `SiteContentSeeder` zet er de stroken op, met de teksten en foto's van het ontwerp. De stroken van een pagina staan in `database/seeders/content`, in een bestand op het adres van de pagina (`home.php` voor `/`). Alleen een pagina zonder stroken wordt gevuld, dus het werk van een redacteur blijft staan.
   - De foto's staan in `database/seeders/photos`; hun alt-tekst en brandpunt staan in `SiteContent`. Een foto gaat de mediabibliotheek in als een pagina erom vraagt, tenzij hij er onder zijn naam al in staat.
 - Online draaien de seeders niet meer. Een nieuwe pagina komt er met een migratie, zoals `add_privacy_statement_page`: die laat een pagina die al op het adres staat zoals ze is, en vult een nieuwe met `FillPage` (`app/Cms/Actions`), net als `SiteContentSeeder`.
+  - Zo'n migratie werkt met het CMS zoals het nu geïnstalleerd is. Geef de migraties van een nieuwe CMS-versie daarom na `vendor:publish` een datum vóór de eerste migratie die een pagina maakt (nu `2026_12_08_150000`), zoals de migraties van 0.6 (`2026_12_07_…`). Anders draait die migratie op een lege database, zoals in de tests, tegen een schema dat nog niet bijgewerkt is.
 - Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
 - Lokaal draait de site in Herd op https://made-website.test (MySQL, database `made_website`). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
 
