@@ -9,13 +9,13 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "laravel/framework": "^13.17",
+        "php": "^8.5",
+        "laravel/framework": "^13.46",
         "laravel/nightwatch": "^1.30",
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.35",
         "lorisleiva/laravel-actions": "^2.13",
-        "made-foryou/made-cms-package": "^0.5",
+        "made-foryou/made-cms-package": "^0.6",
         "symfony/http-client": "^8.2",
         "symfony/postmark-mailer": "^8.2"
     },
