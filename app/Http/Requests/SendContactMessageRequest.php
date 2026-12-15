@@ -8,6 +8,7 @@ use App\Contact\Actions\ListContactPeople;
 use App\Contact\Data\ContactMessage;
 use App\Contact\Data\ContactPerson;
 use App\Http\Responses\ContactFormResponse;
+use App\Turnstile\Actions\VerifyTurnstileToken;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -17,7 +18,7 @@ use Illuminate\Validation\Validator;
 
 /**
  * The contact form of a contact strip. Besides what the visitor sees it holds the id of its strip, to come back to the
- * right form, and "website": a field a visitor never sees, so only a bot fills it in.
+ * right form, "website": a field a visitor never sees, so only a bot fills it in, and the token of the Turnstile widget.
  */
 final class SendContactMessageRequest extends FormRequest
 {
@@ -71,17 +72,25 @@ final class SendContactMessageRequest extends FormRequest
     }
 
     /**
-     * A bot gets the same answer as a visitor whose message could not be sent.
+     * A bot that fills in "website" gets the same answer as a visitor whose message could not be sent. Cloudflare checks
+     * the token only when the rest of the form is right, as it takes every token once.
      *
      * @return list<Closure(Validator): void>
      */
     public function after(): array
     {
-        return [function (Validator $validator): void {
-            if ($this->filled('website')) {
-                $validator->errors()->add(ContactFormResponse::PROBLEM, (string) __('site.contact_form.failed'));
-            }
-        }];
+        return [
+            function (Validator $validator): void {
+                if ($this->filled('website')) {
+                    $validator->errors()->add(ContactFormResponse::PROBLEM, (string) __('site.contact_form.failed'));
+                }
+            },
+            function (Validator $validator): void {
+                if ($validator->errors()->isEmpty() && ! VerifyTurnstileToken::make()->handle($this->turnstileToken())) {
+                    $validator->errors()->add(ContactFormResponse::PROBLEM, (string) __('site.contact_form.not_verified'));
+                }
+            },
+        ];
     }
 
     public function contactMessage(): ContactMessage
@@ -94,6 +103,13 @@ final class SendContactMessageRequest extends FormRequest
             page: url()->previous(),
             receivedAt: CarbonImmutable::now(),
         );
+    }
+
+    private function turnstileToken(): string
+    {
+        $token = $this->input(VerifyTurnstileToken::FIELD);
+
+        return is_string($token) ? $token : '';
     }
 
     protected function getRedirectUrl(): string

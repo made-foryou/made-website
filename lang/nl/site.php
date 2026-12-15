@@ -64,6 +64,7 @@ return [
         'almost' => 'Bijna klaar.',
         'missing' => 'Nog :count ding om in te vullen.|Nog :count dingen om in te vullen.',
         'failed' => 'Versturen lukte niet. Probeer het zo nog eens.',
+        'not_verified' => 'We konden niet nagaan of je bericht van een mens komt. Probeer het nog eens.',
         'too_many' => 'Even wachten. Er kwamen net veel berichten binnen. Probeer het over een paar minuten opnieuw.',
         'mail_directly' => 'Of mail ons direct op',
         'errors' => [
