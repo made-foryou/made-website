@@ -69,6 +69,15 @@
     scroll-margin-top: calc(var(--kop-hoogte) + 24px);
 }
 
+/*
+ * Temporary, like the Turnstile widget (components/site/turnstile). Mostly it
+ * stays empty, but as an item of the form it still gets a gap: these margins
+ * take that gap back, and leave half of it on each side when it does show.
+ */
+.contactform-turnstile {
+    margin-block: -10px;
+}
+
 /* Off the screen, not display: none, which some bots skip. */
 .contactform-bot {
     position: absolute;

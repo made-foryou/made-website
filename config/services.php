@@ -19,6 +19,13 @@ return [
         'id' => env('GOOGLE_TAG_MANAGER_ID'),
     ],
 
+    // Temporary, until made-cms-package checks its forms itself: Cloudflare Turnstile on the contact form (App\Turnstile).
+    // Off while one of the keys is missing.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

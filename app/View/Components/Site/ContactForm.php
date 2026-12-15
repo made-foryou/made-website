@@ -8,6 +8,7 @@ use App\Contact\Actions\ListContactPeople;
 use App\Contact\Data\ContactPerson;
 use App\Http\Requests\SendContactMessageRequest;
 use App\Http\Responses\ContactFormResponse;
+use App\Turnstile\Actions\FindTurnstileKeys;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\ViewErrorBag;
 use Illuminate\View\Component;
@@ -33,6 +34,9 @@ final class ContactForm extends Component
 
     public readonly int $messageMax;
 
+    /** The key for the Turnstile widget, or null while Turnstile is off. */
+    public readonly ?string $turnstileSiteKey;
+
     /**
      * @param  string  $strip  the id of the contact strip
      * @param  list<ContactPerson>  $people  who the visitor can write to
@@ -48,6 +52,7 @@ final class ContactForm extends Component
         $this->nameMax = SendContactMessageRequest::NAME_MAX;
         $this->emailMax = SendContactMessageRequest::EMAIL_MAX;
         $this->messageMax = SendContactMessageRequest::MESSAGE_MAX;
+        $this->turnstileSiteKey = FindTurnstileKeys::make()->handle()?->siteKey;
     }
 
     public function render(): View

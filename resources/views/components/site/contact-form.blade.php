@@ -73,6 +73,10 @@
             @endif
         </div>
 
+        @if ($turnstileSiteKey)
+            <x-site.turnstile class="contactform-turnstile" :site-key="$turnstileSiteKey" />
+        @endif
+
         <div class="contactform-voet an-op" data-fase="0.66,0.45">
             <p class="bij">{{ __('site.contact_form.privacy') }}</p>
             <button class="kn kn--primair" type="submit">{{ __('site.contact_form.send') }}</button>
