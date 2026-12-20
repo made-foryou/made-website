@@ -22,7 +22,8 @@ render; the view only has to print it in the right elements.
   `MissingStripView`.
 - React or Vue: pass `RenderStrips::run($page)->toArray()` as a prop and map `strip.type` to a component of your own.
   Keep one registry object from `key()` to component, and render nothing for an unknown type.
-- Rendered values are `{id, type, ...fields}`: a `Link` is `{href, target, rel}` or `null`, a `Button` is `{text, link: {href, target, rel}}` or `null`, a
+- Rendered values are `{id, type, anchor, ...fields}` (`anchor` is the key of the strip type, `-2` for a second one on
+  the page): a `Link` is `{href, target, rel}` or `null`, a `Button` is `{text, link: {href, target, rel}}` or `null`, a
   `Heading` is `{text, tag}` or `null`, an `Image` is `{url, alt, width, height, focal, variants, srcset}` or `null`
   (`srcset` the narrower sizes for the `<img>`, `null` when there are none), a `File` is
   `{url, name, extension, kind, mime, size, description}` or `null` (the url is the lasting link), a `Number` is an int
@@ -31,7 +32,9 @@ render; the view only has to print it in the right elements.
 
 ## The markup contract
 
-- `data-cms-strip="{id}"` on the root element of **every** strip. Required: the edit shell finds the strip by it.
+- `data-cms-strip="{id}"` and `id="{anchor}"` on the root element of **every** strip. Required: the edit shell finds the
+  strip by the one, a link to the strip lands on the other. Under a sticky header give the strips a
+  `scroll-margin-top` of its height.
 - `data-cms-field="<key>"` on the element that shows a field, and `data-cms-items="<key>"` on the element around a
   list, are optional and static. With them the editor sees a change while typing and a click on the site opens the
   field. Without them the frame reloads after the save. Add them wherever the element qualifies.
@@ -48,7 +51,7 @@ element that holds exactly that value.
 |---|---|
 | `Text` | Holds only the text: no icon or other element beside it. With `emphasis()` it holds the text and its `<em>`s, as `<x-made-cms::emphasis>` prints them. |
 | `LongText` | Holds only the text. Print line breaks with `nl2br(e(...))` or keep them with `white-space: pre-line`. |
-| `RichText` | Prints the HTML unescaped (`{!! !!}`, `dangerouslySetInnerHTML`, `v-html`). Its sub-headings show in "Koppen" with the strip they stand in. |
+| `RichText` | Prints the HTML unescaped (`{!! !!}`, `dangerouslySetInnerHTML`, `v-html`). Its links come with `href`, `target` and `rel`. Its sub-headings show in "Koppen" with the strip they stand in. |
 | `Link` | An element with the address in `href`; in Blade `<x-made-cms::link :link="$kaart['link']" field="link">Lees meer</x-made-cms::link>`, which adds `target` and `rel` and prints nothing for `null`. |
 | `Button` | Holds only the text and has the address of its link in `href` (`<x-made-cms::link :link="$knop['link']" field="knop">{{ $knop['text'] }}</x-made-cms::link>`). Show it only when the rendered value is not `null`. |
 | `Heading` | The element of its level, holding only the text. In Blade use `<x-made-cms::heading :heading="$strip->kop" field="kop" class="…" />`; in React or Vue use the tag from the value (`const Kop = strip.kop?.tag`, `<component :is="strip.kop.tag">`). With `styles()` the component adds `data-heading-style="h1"`; in React or Vue print it from `strip.kop.style`. Style the looks on it (`.kaarten__kop[data-heading-style="h3"]`), never on the element. |
@@ -64,7 +67,7 @@ breaks it.
 ## Blade, React and Vue
 
 ```blade
-<section data-cms-strip="{{ $strip->id }}" class="kaarten">
+<section data-cms-strip="{{ $strip->id }}" id="{{ $strip->anchor }}" class="kaarten">
     <x-made-cms::heading :heading="$strip->kop" field="kop" class="kaarten__kop" emphasis />
 
     <ul data-cms-items="kaarten">
@@ -83,7 +86,7 @@ breaks it.
 export default function Kaarten({ strip }: { strip: KaartenStrip }) {
   const Kop = strip.kop?.tag;
   return (
-    <section data-cms-strip={strip.id}>
+    <section data-cms-strip={strip.id} id={strip.anchor}>
       {strip.kop && Kop && <Kop data-cms-field="kop">{strip.kop.text}</Kop>}
       <ul data-cms-items="kaarten">
         {strip.kaarten.map((kaart) => (
