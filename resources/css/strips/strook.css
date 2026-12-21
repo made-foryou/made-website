@@ -6,6 +6,8 @@
 
 .strook {
     padding-block: 80px;
+    /* A link to the anchor of a strip lands below the sticky header, not behind it. */
+    scroll-margin-top: var(--kop-hoogte);
 }
 
 /* The header lies over the first strip, so that strip starts below it. */

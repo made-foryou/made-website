@@ -27,12 +27,36 @@ return [
     | in through this session guard, which the package registers next to the
     | guards of the host. Logging in to the CMS never logs in to the site.
     | A remembered editor stays logged in for remember_days.
+    | Something sensitive, such as a new password, asks the editor to confirm
+    | it is them when the login or the last confirmation is older than
+    | confirm_minutes.
+    | After an editor changed their address, the old address gets a link to
+    | undo it for email_undo_hours; until then it stays theirs and the
+    | address cannot change again.
     |
     */
 
     'auth' => [
         'guard' => 'made-cms',
         'remember_days' => 30,
+        'confirm_minutes' => 15,
+        'email_undo_hours' => 24,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Passwords
+    |--------------------------------------------------------------------------
+    |
+    | An editor's own password has at least twelve characters and is not the
+    | name or e-mail address of the editor. With uncompromised on, it may not
+    | be in a known breach either: only the first five characters of its
+    | SHA-1 hash are sent to Have I Been Pwned (api.pwnedpasswords.com).
+    |
+    */
+
+    'passwords' => [
+        'uncompromised' => true,
     ],
 
     /*
@@ -215,7 +239,9 @@ return [
     | bots adds parts of a user agent (whatever their capitals) to the bots
     | the package knows, such as curl and bingbot. bot_paths adds addresses
     | bots look for, an address under one included, to those the package
-    | knows, such as /wp-admin: such a dead door weighs little.
+    | knows anywhere in an address, such as wp-admin and .env. The CMS notes
+    | no dead door there, and made-cms:prune removes the ones it noted
+    | before, also the ignored ones.
     |
     */
 

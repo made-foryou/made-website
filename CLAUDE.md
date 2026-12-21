@@ -20,7 +20,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
 - De stroken volgen de artboards Elementen / … -stroken van het canvas: `hero`, `feiten`, `tekst`, `foto`, `paneel`, `opsomming`, `stappen`, `vragen`, `personen`, `alle-diensten` en `contact`. Een verschil in uiterlijk is een `Choice` (`opzet`, `fotokant`, `paneel`), geen nieuw type. Voeg geen type toe en verander geen `key()` zonder overleg: de key staat bij elke strook in de database.
   - Velden die meer stroken delen komen uit `App\Cms\Fields\StripFields`: `achtergrond` (beige, lichtbeige of donkergroen), `codes` (het blokje MA, DE of MA/DE voor het label) en `label`.
   - De groepen in de catalogus van het CMS staan in `config/made-cms-package.php` (`strips.categories`). Elk type toont daar een voorbeeld: `public/cms/strips/{key}.webp` (`preview()`), een screenshot van de strook op 1440 px breed zonder beweging en zonder header. Een strook hoger dan 12:5 is verkleind tot 1440×600 met de achtergrond van de strook ernaast, want zo toont de catalogus een afbeelding. Maak het voorbeeld opnieuw als een strook er anders uit gaat zien.
-  - De view zet de strook in `<x-site.strip>`; dat geeft de achtergrond, `data-cms-strip` en de `.wrap`. Kleine bouwstenen staan in `resources/views/components/site` (`photo`, `rich-text`, `strip-label`, `actions`, `breadcrumb`, `service-groups`).
+  - De view zet de strook in `<x-site.strip>`; dat geeft de achtergrond, `data-cms-strip`, het anker van de strook als `id` (daar landt een link naar de strook, onder de sticky header dankzij `scroll-margin-top`) en de `.wrap`. Kleine bouwstenen staan in `resources/views/components/site` (`photo`, `rich-text`, `strip-label`, `actions`, `breadcrumb`, `service-groups`).
   - Een foto staat in `<x-site.photo>` met de vorm van zijn kader (`:ratio="4 / 5"`) en de breedte van het kader in `sizes`. De component (`App\View\Components\Site\Photo`) geeft het kader die vorm en vergroot `sizes` voor een foto die breder is dan het kader (`object-fit: cover` tekent hem breder), zodat de browser een groot genoeg bestand kiest. Zet de vorm van een kader dus niet in de CSS. Zo staat het kader er al voor de foto binnen is (artboard Elementen / Foto's laden): het ademt tot de foto binnen is, en dan fadet de foto in (`is-geladen`). Een foto die niet laadt laat het kader staan met zijn alt-tekst (`is-mislukt`, `.foto-mislukt`). Die klassen zet een script in de `<head>` van de layout, dat luistert van voor de eerste foto; een module draait te laat, als de foto op een trage verbinding al half staat. Het verbergen en ademen gebeurt alleen met `.js` en `.beweging`, dus niet zonder JavaScript en niet in de bewerkmodus.
   - De header ligt over de eerste strook heen: `--kop-hoogte` (in `layout/kop.css`) geeft de eerste strook van `main` haar ruimte bovenin.
   - Een pagina onder een andere pagina krijgt in de hero een kruimelpad terug naar die pagina (`BuildBreadcrumb`).
@@ -52,7 +52,7 @@ MADE's eigen website. Het ontwerp staat in het Artifact-canvas "MADE website —
   - `SiteContentSeeder` zet er de stroken op, met de teksten en foto's van het ontwerp. De stroken van een pagina staan in `database/seeders/content`, in een bestand op het adres van de pagina (`home.php` voor `/`). Alleen een pagina zonder stroken wordt gevuld, dus het werk van een redacteur blijft staan.
   - De foto's staan in `database/seeders/photos`; hun alt-tekst en brandpunt staan in `SiteContent`. Een foto gaat de mediabibliotheek in als een pagina erom vraagt, tenzij hij er onder zijn naam al in staat.
 - Online draaien de seeders niet meer. Een nieuwe pagina komt er met een migratie, zoals `add_privacy_statement_page`: die laat een pagina die al op het adres staat zoals ze is, en vult een nieuwe met `FillPage` (`app/Cms/Actions`), net als `SiteContentSeeder`.
-  - Zo'n migratie werkt met het CMS zoals het nu geïnstalleerd is. Geef de migraties van een nieuwe CMS-versie daarom na `vendor:publish` een datum vóór de eerste migratie die een pagina maakt (nu `2026_12_08_150000`), zoals de migraties van 0.6 (`2026_12_07_…`). Anders draait die migratie op een lege database, zoals in de tests, tegen een schema dat nog niet bijgewerkt is.
+  - Zo'n migratie werkt met het CMS zoals het nu geïnstalleerd is. Geef de migraties van een nieuwe CMS-versie daarom na `vendor:publish` een datum vóór de eerste migratie die een pagina maakt (nu `2026_12_08_150000`), zoals de migraties van 0.6 (`2026_12_07_…`) en 0.7 (`2026_12_08_0000…`). Anders draait die migratie op een lege database, zoals in de tests, tegen een schema dat nog niet bijgewerkt is.
 - Een CMS-account maak je met `php artisan made-cms:editor <e-mail>`. Lokaal komt de inlogcode in `storage/logs/laravel.log`.
 - Lokaal draait de site in Herd op https://made-website.test (MySQL, database `made_website`). Online op Laravel Forge met een DigitalOcean-droplet; het CMS heeft de cron voor `php artisan schedule:run` nodig.
 
@@ -197,6 +197,23 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - When creating models for tests, use the factories for the models. Check if the factory has custom states that can be used before manually setting up the model.
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
+
+=== laravel/v13 rules ===
+
+# Laravel 13
+
+- Use `search-docs` for version-specific Laravel documentation and code examples before changes that depend on Laravel APIs or behavior.
+- This project uses the streamlined Laravel 11+ structure: register middleware, exceptions, and routing in `bootstrap/app.php` and service providers in `bootstrap/providers.php`. There is no `app/Http/Kernel.php` or `app/Console/Kernel.php`, and commands in `app/Console/Commands/` auto-register.
+
+## Database
+
+- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+
+- Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+
+### Models
+
+- Casts can and likely should be set in a `casts()` method on a model rather than the `$casts` property. Follow existing conventions from other models.
 
 === pint/core rules ===
 
